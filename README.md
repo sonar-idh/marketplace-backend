@@ -25,6 +25,7 @@ qlever start
 cd ../sparql_queries
 curl -s "<host>:<port>"   --data-urlencode "update@insert_correspondence.rq"   --data-urlencode "timeout=3600s"   --data-urlencode "access-token=<token>"
 # insert_relationTypes.rq should be part of input data in the future 
+# Execute bash sparql_queries/insert_statements.sh alternatively 
 ```
 
 ## Export inserted quads to .nq
