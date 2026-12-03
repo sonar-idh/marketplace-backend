@@ -20,8 +20,6 @@
   <!-- ============ Funktionen aus Helper-Stylesheet einbinden ============ -->
   <xsl:include
     href="ead2rico_helpers.xsl" />
-  <xsl:include
-    href="ead2rico_dates.xsl" />
 
   <!-- ============ Einstieg ============ -->
   <xsl:template
@@ -36,7 +34,7 @@
     <xsl:text>@prefix isil: &lt;https://isil.staatsbibliothek-berlin.de/isil/&gt; .&#10;</xsl:text>
     <xsl:text>@prefix kpe: &lt;https://kalliope-verbund.info/&gt; .&#10;</xsl:text>
     <xsl:text>@prefix iso639: &lt;http://id.loc.gov/vocabulary/iso639-3/&gt; .&#10;&#10;</xsl:text>
-    
+
 
     <xsl:apply-templates
       select="//*:archdesc" />
@@ -177,18 +175,13 @@
           select="' ;&#10;    rico:hasDocumentaryFormType gnd:' || ." />
       </xsl:for-each>
 
-      <!-- Entstehungsdatum wird behelfsmaeßig auf rico:beginningDate und rico:endDate statt auf
-      rico:creationDate abgebildet. Alternativen müssten disutiert werden. Die Verarbeitung
-      verschiedener Input-Datumsformate erfolgt in ead2rico_dates.xsl. Momentan wird nur das erste
-      angegebene
-      Entstehungsdatum erfasst, sollten mehrere Angaben vorliegen. -->
+      <!-- Normalisiertes Entstehungsdatum wird auf rico:date abgebildet  (ead2rico_dates.xsl ist
+      obsolet). Nur das erste angegebene Entstehungsdatum wird erfasst, sollten mehrere Angaben
+      vorliegen. -->
       <xsl:for-each
-        select="*:did/*:unitdate[@label='Entstehungsdatum' and @normal and f:parse-normal(@normal) instance of map(*)][1]">
-        <xsl:variable name="dm" select="f:parse-normal(@normal)" />
+        select="*:did/*:unitdate[@label='Entstehungsdatum' and @normal][1]">
         <xsl:value-of
-          select="' ;&#10;    rico:beginningDate ' || f:lit(string($dm?begin)) || '^^xs:date'" />
-        <xsl:value-of
-          select="' ;&#10;    rico:endDate ' || f:lit(string($dm?end)) || '^^xs:date'" />
+          select="' ;&#10;    rico:date ' || f:lit(string(@normal))" />
       </xsl:for-each>
 
       <!-- Verfasser -> rico:hasAuthor (persname und corpname) -->

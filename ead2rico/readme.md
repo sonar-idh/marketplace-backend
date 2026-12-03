@@ -79,9 +79,9 @@ Wird nur erzeugt, wenn `controlaccess/genreform = 'Brief'`.
 | `controlaccess/geogname[@role='Entstehungort' and @source='GND' and @authfilenumber]/@authfilenumber`  | `rico:hasOrHadLocation`  | Entstehungsort als `gnd:<authfilenumber>`                                  |
 | `controlaccess/subject[@source='GND' and @authfilenumber]/@authfilenumber`  | `rico:hasOrHadSubject`  | Themen/Sachschlagwörter als `gnd:<authfilenumber>`                                  |
 | `controlaccess/genreform[@source='GND']/@authfilenumber`   | `rico:hasDocumentaryFormType`  | als `gnd:<authfilenumber>`                                  |
-| `did/unitdate[@label='Entstehungsdatum']/@normal`          | `rico:beginningDate`, `rico:endDate` | beide immer `^^xs:date`, siehe „Datumsverarbeitung"    |
-| `controlaccess/persname[@role='Verfasser' und @source='GND']/@authfilenumber` | `rico:hasAuthor`  | als `gnd:<authfilenumber>`                                  |
-| `controlaccess/persname[@role='Adressat' und @source='GND']/@authfilenumber`  | `rico:hasAddressee` | als `gnd:<authfilenumber>`                                  |
+| `(did/unitdate[@label='Entstehungsdatum']/@normal)[1]`          | `rico:date` | Literal (aktuell wird nur das erste angegebene Datum extrahiert)    |
+| `controlaccess/(persname\|corpname)[@role='Verfasser' und @source='GND']/@authfilenumber` | `rico:hasAuthor`  | als `gnd:<authfilenumber>`                                  |
+| `controlaccess/(persname\|corpname)[@role='Adressat' und @source='GND']/@authfilenumber`  | `rico:hasAddressee` | als `gnd:<authfilenumber>`                                  |
 | (Elternelement)                                             | `rico:isOrWasIncludedIn`       | zeigt derzeit immer auf den Bestand, siehe unten             |
 
 Das Elternelement wird über `ancestor::*:archdesc[1]` ermittelt: `isOrWasIncludedIn` zeigt momentan bei jedem `rico:Record` auf den Bestand, unabhängig von der `<c>`-Verschachtelungstiefe im Quelldokument. Das ist ein bewusster Platzhalter (siehe „Bekannte Einschränkungen") — die korrekte Nachbildung der Verschachtelungsstruktur (Verweis auf das jeweils umschließende `<c>`, falls dieses selbst ein `rico:Record` ist) ist ein offener Folgeschritt.
@@ -98,17 +98,6 @@ Aktuell auskommentiert (nicht aktiv): `rico:identifier` aus `unitid[@label='Sign
 
 Frühere Hilfsfunktionen zur IRI-Bildung, Agenten-Deduplizierung und Datumstypisierung (`f:res-iri`, `f:slug`, `f:agent-key`, `f:agent-iri`, `f:known-agent`, `f:date-lit`, `f:years`) gibt es nicht mehr — IRIs werden inline gebildet (s. u.), die Datumslogik liegt vollständig in `ead2rico_dates.xsl`.
 
-# Datumsverarbeitung (`ead2rico_dates.xsl`)
-
-Verarbeitet `unitdate/@normal`-Werte in drei Schritten:
-
-1. **`f:parse-normal($normal)`** dient als Einstiegspunkt. Erkennt Zeitspannen (`.../ ...`-getrennt) und ruft für Einzeldaten bzw. beide Enden einer Zeitspanne `f:token()` auf. Bei einer Zeitspanne werden `begin`/`end` über `min()`/`max()` gebildet statt direkt aus dem ersten/zweiten Token übernommen — das fängt in Kalliope vorkommende vertauschte Bereichsgrenzen ab (`swapped`-Flag im Ergebnis).
-2. **`f:token($raw)`** erkennt das Eingabeformat per Regex (`YYYY-MM-DD`, `YYYY-MM`, `YYYYMMDD`, `YYYYMM`, `YYYY`) und ruft `f:ymd()` mit den erkannten Werten auf.
-3. **`f:ymd($y, $m, $d)`** löst die Präzision auf: `$m = 0` → Jahrespräzision (`begin` = 1.1., `end` = 31.12.), `$d = 0` → Monatspräzision (`begin`/`end` = erster/letzter Tag des Monats via `f:last-day`), sonst Tagespräzision. Kalendarisch ungültige Tagesangaben (z. B. `20130231`) werden nicht verworfen, sondern über `f:day-safe` erkannt und auf Monatspräzision zurückgeführt (`prec: 'month-repaired'`).
-
-Rückgabe ist jeweils eine `map(*)` mit `prec` (`year`/`month`/`day`/`month-repaired`/`range`), `key`, `begin` und `end` (beide `xs:date`), oder `()` bei leerem/nicht erkanntem Wert.
-
-**Wichtig:** `rico:beginningDate`/`rico:endDate` werden unabhängig von der erkannten Präzision immer als `xs:date` (`YYYY-MM-DD`) ausgegeben (Jahres-/Monatsangaben werden auf die jeweilige Vollzeitspanne aufgelöst), nicht als `xs:gYear`/`xs:gYearMonth`. Nur so können vergleichende Datumsabfragen via SPARQL gewährleistet werden.
 
 # IRI-Strategie
 
@@ -159,8 +148,7 @@ kpe:DE-611-BF-5364 a rico:RecordSet ;
 kpe:DE-611-HS-3859381 a rico:Record ;
     rico:title "Brief von Arnold Schönberg an Josef Rufer, 18.12.1947" ;
     rico:hasDocumentaryFormType gnd:4008240-4 ;
-    rico:beginningDate "1947-12-18"^^xs:date ;
-    rico:endDate "1947-12-18"^^xs:date ;
+    rico:date "19471218" ;
     rico:hasAuthor gnd:118610023 ;
     rico:hasAddressee gnd:116701218 ;
     rico:isOrWasIncludedIn kpe:DE-611-BF-5364 .

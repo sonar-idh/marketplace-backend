@@ -1,7 +1,9 @@
 from pathlib import Path
 import pytest
 import rdflib
-from rdflib import RDF, Literal, Namespace, XSD
+from rdflib import RDF, Literal, Namespace
+
+# from rdflib import XSD
 import subprocess
 
 HERE = Path(__file__).parent
@@ -155,30 +157,36 @@ def test_record_place_without_gnd_reference_is_omitted(graph):
     assert graph.value(record, RICO.hasOrHadLocation) is None
 
 
-def test_record_date_day_precision(graph):
-    # Datumsangabe mit Tagespraezision wird korrekt erfasst
+def test_record_creation_date(graph):
+    # Normalisierte Datumsangabe wird korrekt erfasst
     record = KPE["DE-611-HS-3695945"]  # normal="19300809"
-    assert graph.value(record, RICO.beginningDate) == Literal(
-        "1930-08-09", datatype=XSD.date
-    )
-    assert graph.value(record, RICO.endDate) == Literal("1930-08-09", datatype=XSD.date)
+    assert graph.value(record, RICO.date) == Literal("19300809")
 
 
-def test_record_date_month_precision_resolves_to_full_month(graph):
-    # Datumsangabe mit Monatspraezision wird korrekt erfasst
-    record = KPE["DE-611-HS-3685983"]  # normal="1934-11"
-    assert graph.value(record, RICO.beginningDate) == Literal(
-        "1934-11-01", datatype=XSD.date
-    )
-    assert graph.value(record, RICO.endDate) == Literal("1934-11-30", datatype=XSD.date)
+# def test_record_date_day_precision(graph):
+#     # Datumsangabe mit Tagespraezision wird korrekt erfasst
+#     record = KPE["DE-611-HS-3695945"]  # normal="19300809"
+#     assert graph.value(record, RICO.beginningDate) == Literal(
+#         "1930-08-09", datatype=XSD.date
+#     )
+#     assert graph.value(record, RICO.endDate) == Literal("1930-08-09", datatype=XSD.date)
 
 
-def test_dates_are_always_typed_as_xs_date(graph):
-    # rico:beginningDate/endDate sollen unabhaengig von der erkannten Praezision immer xs:date sein, nie xs:gYear/xs:gYearMonth.
-    for _, _, o in graph.triples((None, RICO.beginningDate, None)):
-        assert o.datatype == XSD.date
-    for _, _, o in graph.triples((None, RICO.endDate, None)):
-        assert o.datatype == XSD.date
+# def test_record_date_month_precision_resolves_to_full_month(graph):
+#     # Datumsangabe mit Monatspraezision wird korrekt erfasst
+#     record = KPE["DE-611-HS-3685983"]  # normal="1934-11"
+#     assert graph.value(record, RICO.beginningDate) == Literal(
+#         "1934-11-01", datatype=XSD.date
+#     )
+#     assert graph.value(record, RICO.endDate) == Literal("1934-11-30", datatype=XSD.date)
+
+
+# def test_dates_are_always_typed_as_xs_date(graph):
+#     # rico:beginningDate/endDate sollen unabhaengig von der erkannten Praezision immer xs:date sein, nie xs:gYear/xs:gYearMonth.
+#     for _, _, o in graph.triples((None, RICO.beginningDate, None)):
+#         assert o.datatype == XSD.date
+#     for _, _, o in graph.triples((None, RICO.endDate, None)):
+#         assert o.datatype == XSD.date
 
 
 # ============ Tests auf Grundlage von EAD-Snippets (ead_test_snippet.xml) ============
@@ -214,62 +222,62 @@ def test_title_escaping_roundtrips_through_turtle(transform_snippet):
     )
 
 
-def test_date_year_precision(transform_snippet):
-    # Datumsangabe mit Jahrespraezision wird korrekt erfasst
-    record = KPE["TEST-C-DATE-YEAR"]
-    assert transform_snippet.value(record, RICO.beginningDate) == Literal(
-        "1934-01-01", datatype=XSD.date
-    )
-    assert transform_snippet.value(record, RICO.endDate) == Literal(
-        "1934-12-31", datatype=XSD.date
-    )
+# def test_date_year_precision(transform_snippet):
+#     # Datumsangabe mit Jahrespraezision wird korrekt erfasst
+#     record = KPE["TEST-C-DATE-YEAR"]
+#     assert transform_snippet.value(record, RICO.beginningDate) == Literal(
+#         "1934-01-01", datatype=XSD.date
+#     )
+#     assert transform_snippet.value(record, RICO.endDate) == Literal(
+#         "1934-12-31", datatype=XSD.date
+#     )
 
 
-def test_date_range(transform_snippet):
-    # Datumsangabe mit Zeitspanne wird korrekt erfasst
-    record = KPE["TEST-C-DATE-RANGE"]
-    assert transform_snippet.value(record, RICO.beginningDate) == Literal(
-        "1930-01-01", datatype=XSD.date
-    )
-    assert transform_snippet.value(record, RICO.endDate) == Literal(
-        "1931-12-31", datatype=XSD.date
-    )
+# def test_date_range(transform_snippet):
+#     # Datumsangabe mit Zeitspanne wird korrekt erfasst
+#     record = KPE["TEST-C-DATE-RANGE"]
+#     assert transform_snippet.value(record, RICO.beginningDate) == Literal(
+#         "1930-01-01", datatype=XSD.date
+#     )
+#     assert transform_snippet.value(record, RICO.endDate) == Literal(
+#         "1931-12-31", datatype=XSD.date
+#     )
 
 
-def test_date_range_with_swapped_bounds_still_resolves_to_min_max(transform_snippet):
-    # Datumsangabe mit vertauschter Zeitspanne wird korrekt erfasst
-    record = KPE["TEST-C-DATE-RANGE-SWAPPED"]
-    assert transform_snippet.value(record, RICO.beginningDate) == Literal(
-        "1930-01-01", datatype=XSD.date
-    )
-    assert transform_snippet.value(record, RICO.endDate) == Literal(
-        "1931-12-31", datatype=XSD.date
-    )
+# def test_date_range_with_swapped_bounds_still_resolves_to_min_max(transform_snippet):
+#     # Datumsangabe mit vertauschter Zeitspanne wird korrekt erfasst
+#     record = KPE["TEST-C-DATE-RANGE-SWAPPED"]
+#     assert transform_snippet.value(record, RICO.beginningDate) == Literal(
+#         "1930-01-01", datatype=XSD.date
+#     )
+#     assert transform_snippet.value(record, RICO.endDate) == Literal(
+#         "1931-12-31", datatype=XSD.date
+#     )
 
 
-def test_date_invalid_day_is_repaired_to_month_precision(transform_snippet):
-    # Kalendarisch nicht existierendes Datum wird auf Monatsgrenzen zurueckgefuehrt statt verworfen.
-    record = KPE["TEST-C-DATE-INVALID-DAY"]
-    assert transform_snippet.value(record, RICO.beginningDate) == Literal(
-        "2013-02-01", datatype=XSD.date
-    )
-    assert transform_snippet.value(record, RICO.endDate) == Literal(
-        "2013-02-28", datatype=XSD.date
-    )
+# def test_date_invalid_day_is_repaired_to_month_precision(transform_snippet):
+#     # Kalendarisch nicht existierendes Datum wird auf Monatsgrenzen zurueckgefuehrt statt verworfen.
+#     record = KPE["TEST-C-DATE-INVALID-DAY"]
+#     assert transform_snippet.value(record, RICO.beginningDate) == Literal(
+#         "2013-02-01", datatype=XSD.date
+#     )
+#     assert transform_snippet.value(record, RICO.endDate) == Literal(
+#         "2013-02-28", datatype=XSD.date
+#     )
 
 
-def test_date_missing_normal_attribute_produces_no_date_triples(transform_snippet):
-    # Datum ohne normal-Attribut wird nicht erfasst
-    record = KPE["TEST-C-DATE-MISSING-NORMAL"]
-    assert transform_snippet.value(record, RICO.beginningDate) is None
-    assert transform_snippet.value(record, RICO.endDate) is None
+# def test_date_missing_normal_attribute_produces_no_date_triples(transform_snippet):
+#     # Datum ohne normal-Attribut wird nicht erfasst
+#     record = KPE["TEST-C-DATE-MISSING-NORMAL"]
+#     assert transform_snippet.value(record, RICO.beginningDate) is None
+#     assert transform_snippet.value(record, RICO.endDate) is None
 
 
-def test_date_unparseable_normal_produces_no_date_triples(transform_snippet):
-    # Ungueltiges Datumsformat wird nicht erfasst
-    record = KPE["TEST-C-DATE-UNPARSEABLE"]
-    assert transform_snippet.value(record, RICO.beginningDate) is None
-    assert transform_snippet.value(record, RICO.endDate) is None
+# def test_date_unparseable_normal_produces_no_date_triples(transform_snippet):
+#     # Ungueltiges Datumsformat wird nicht erfasst
+#     record = KPE["TEST-C-DATE-UNPARSEABLE"]
+#     assert transform_snippet.value(record, RICO.beginningDate) is None
+#     assert transform_snippet.value(record, RICO.endDate) is None
 
 
 def test_corpname_adressee(transform_snippet):
@@ -303,6 +311,13 @@ def test_malformed_gnd_numbers_are_reconstructed(transform_snippet):
 def test_only_first_unitdate_is_extracted(transform_snippet):
     # Traegt eine Ressource mehrere Entstehungsdaten, wird nur das erste angegebene Datum extrahiert
     record = KPE["TEST-C-SINGLE-DATE-EXTRACTED"]
-    expected = {Literal("1930-08-09", datatype=XSD.date)}
-    assert set(transform_snippet.objects(record, RICO.beginningDate)) == expected
-    assert set(transform_snippet.objects(record, RICO.endDate)) == expected
+    expected = {Literal("19300809")}
+    assert set(transform_snippet.objects(record, RICO.date)) == expected
+
+
+# def test_only_first_unitdate_is_extracted(transform_snippet):
+#     # Traegt eine Ressource mehrere Entstehungsdaten, wird nur das erste angegebene Datum extrahiert
+#     record = KPE["TEST-C-SINGLE-DATE-EXTRACTED"]
+#     expected = {Literal("1930-08-09", datatype=XSD.date)}
+#     assert set(transform_snippet.objects(record, RICO.beginningDate)) == expected
+#     assert set(transform_snippet.objects(record, RICO.endDate)) == expected
