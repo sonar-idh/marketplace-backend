@@ -1,0 +1,20 @@
+PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
+INSERT {
+  GRAPH ?reference {
+    ?source <info:hasCoEditor> ?target .
+    ?target <info:hasCoEditor> ?source .
+    ?reference <info:date> ?referenceDate .
+    ?reference <info:referenceSource> "k10plus" .
+  }
+} WHERE {
+  ?reference a bf:Work ;
+    bf:contribution ?c1, ?c2 .
+    FILTER(?c1 != ?c2) .
+    FILTER(STRSTARTS(STR(?source), "https://d-nb.info/gnd/")) .
+    FILTER(STRSTARTS(STR(?target), "https://d-nb.info/gnd/")) .
+    ?c1 bf:agent ?source ;
+      bf:role <http://id.loc.gov/vocabulary/relators/edt> .
+    ?c2 bf:agent ?target ;
+      bf:role <http://id.loc.gov/vocabulary/relators/edt> .
+    OPTIONAL { ?reference bf:originDate ?referenceDate . }
+}

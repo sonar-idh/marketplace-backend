@@ -2,7 +2,8 @@ PREFIX gndo: <https://d-nb.info/standards/elementset/gnd#>
 INSERT {
   ?source <info:lifeDates> ?lifeDates .
 } WHERE {
-  ?source <info:hasCorrespondent> ?target .
+  ?source ?r ?target .
+  VALUES ?r {<info:hasCorrespondent> <info:hasCoEditor> <info:hasCoAuthor> }
   OPTIONAL { ?source gndo:dateOfBirth ?b }
   OPTIONAL { ?source gndo:dateOfDeath ?d }
   BIND(

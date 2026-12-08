@@ -11,5 +11,5 @@ INSERT {
 } WHERE {
   ?reference rico:hasAuthor ?source .
   ?reference rico:hasAddressee ?target .
-  ?reference rico:beginningDate ?referenceDate .
+  OPTIONAL { ?reference rico:beginningDate ?referenceDate . }
 }
