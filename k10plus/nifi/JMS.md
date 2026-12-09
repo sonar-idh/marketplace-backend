@@ -1,7 +1,7 @@
 # JMS Setup in NiFi and Fedora Commons
 
 ## TL;DR
-- **SoNAR JMS Test**: NiFi Pipeline that receives messages from Fedora Commons when there is Create|Update|Delete to the resources.
+- **SoNAR JMS Test**: NiFi Pipeline that receives messages from Fedora Commons when there is Create|Update|Delete|Purge11 to the resources.
 - **Message Delivery Mode and Stroage** : Topic with Durable Subscription. aka (publish/subscribe with Persistence)
 
 *Note: Persistent Queue is possible too (TBD).*
@@ -54,3 +54,15 @@ After import, set `fedora_jms_uri`, `fedora_url`, `fedora_user`, `fedora_passwor
 - **Delivery is at-least-once**: downstream steps must be idempotent.
 - **Security**: port 61616 is unauthenticated; restrict it to the NiFi host (firewall/security group).
 - **Disk**: a full KahaDB store can block Fedora writes.
+
+## Broadcasting Events to many servers
+- For different servers to receive the same notification, configure as follows:
+    
+    - if the subscription already exists on a server, then create the same flow and create a unique ID for the following params:
+        - **Connection Client ID**
+        - **Subscription Name**
+
+```bash
+# To send a patch to description to test the event in nifi from fedora
+curl -u "$fedora_test_cred" -X PATCH "$fedora_test_base/jms-test-1794828481"   -H "Content-Type: application/sparql-update" --data 'PREFIX dc: <http://purl.org/dc/terms/> INSERT { <> dc:description "Testing" } WHERE {}'
+```
