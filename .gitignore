@@ -1,8 +1,2 @@
-input_data/gnd_data/*
-input_data/export_data/*
-export_index/*
-!export_index/Qleverfile
-full_index/*
-!full_index/Qleverfile
 .venv
 .pytest_cache
