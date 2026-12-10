@@ -7,8 +7,8 @@ ENDPOINT="${QLEVER_ENDPOINT:-http://localhost:7019}"
 TOKEN="${QLEVER_ACCESS_TOKEN:?QLEVER_ACCESS_TOKEN nicht gesetzt}"
 
 QUERIES=(  # order matters here
-  export_relations.rq
-  exort_aggRelations.rq
+  insert_correspondence.rq
+  insert_coeditors.rq
   insert_coauthors.rq
   insert_occupationLabels.rq
   insert_lifeDates.rq
