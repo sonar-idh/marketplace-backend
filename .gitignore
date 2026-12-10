@@ -5,3 +5,4 @@ export_index/*
 full_index/*
 !full_index/Qleverfile
 .venv
+.pytest_cache
