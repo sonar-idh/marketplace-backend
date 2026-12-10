@@ -4,4 +4,4 @@ export_index/*
 !export_index/Qleverfile
 full_index/*
 !full_index/Qleverfile
-tmp
+.venv
