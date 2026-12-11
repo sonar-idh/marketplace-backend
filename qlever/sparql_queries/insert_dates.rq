@@ -1,0 +1,46 @@
+PREFIX rico:  <https://www.ica.org/standards/RiC/ontology#>
+PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+# Derives dateYear values as xsd:gYear from rico:date (EAD unitdate/@normal) and inserts them in the default graph:
+#   Singular date -> sonar:dateYear
+#   Date range     -> sonar:dateYearBegin / sonar:dateYearEnd
+
+# Every value is split into two part via VALUES ?side (before '/' and after, without '/' the same token two times);
+
+INSERT {
+  ?record sonar:dateYear ?year .
+  ?record sonar:dateYearBegin ?yearBegin .
+  ?record sonar:dateYearEnd ?yearEnd .
+} WHERE {
+  {
+    SELECT ?record ?isRange (MIN(?y) AS ?minY) (MAX(?y) AS ?maxY) WHERE {
+      ?record rico:date ?raw .
+      VALUES ?side { 1 2 }
+
+      # --- Trim and split date ranges ---
+      BIND(REPLACE(STR(?raw), "^\\s+|\\s+$", "") AS ?t) # trim whitespace
+      BIND(CONTAINS(?t, "/") AS ?isRange) # identify date ranges
+      BIND(REPLACE(
+             IF(?isRange,
+                IF(?side = 1, STRBEFORE(?t, "/"), STRAFTER(?t, "/")),
+                ?t),
+             "^\\s+|\\s+$", "") AS ?tok)
+
+      # --- Keep only valid date formats ---
+      FILTER(REGEX(?tok, "^(?!0000)\\d{4}(-(0\\d|1[0-2])(-([0-2]\\d|3[01]))?)?$") # YYYY, YYYY-MM or YYYY-MM-DD with MM <= 12 and DD <= 31
+          || REGEX(?tok, "^(?!0000)\\d{4}((0\\d|1[0-2])([0-2]\\d|3[01])?)?$")) # YYYY, YYYYMM or YYYYMMDD with MM <= 12 and DD <= 31
+      
+      # --- Normalize to YYYYMMDD and extract year ---
+      BIND(SUBSTR(CONCAT(REPLACE(?tok, "-", ""), "0000"), 1, 8) AS ?c) # Attach trailing 0000, shorten to 8 characters
+      BIND(SUBSTR(?c, 1, 4) AS ?y) # Extract first 4 characters as year
+
+    }
+    GROUP BY ?record ?raw ?isRange
+    HAVING (COUNT(?y) = 2) # if one date range boundary is invalid, no date triple will be added
+  }
+  # ?unbound is never bound -> used to set variable value
+  BIND(IF(?isRange, ?unbound, STRDT(?minY, xsd:gYear)) AS ?year)
+  BIND(IF(?isRange, STRDT(?minY, xsd:gYear), ?unbound) AS ?yearBegin)
+  BIND(IF(?isRange, STRDT(?maxY, xsd:gYear), ?unbound) AS ?yearEnd)
+}

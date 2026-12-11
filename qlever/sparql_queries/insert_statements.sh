@@ -10,6 +10,7 @@ QUERIES=(  # order matters here
   insert_correspondence.rq
   insert_coeditors.rq
   insert_coauthors.rq
+  insert_dates.rq
   insert_occupationLabels.rq
   insert_lifeDates.rq
   insert_relationTypes.rq
