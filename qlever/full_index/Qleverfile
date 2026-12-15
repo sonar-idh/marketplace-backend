@@ -8,7 +8,7 @@ MULTI_INPUT_JSON  = [
                     { "cmd": "find ../input_data/gnd_data -maxdepth 1 -name '*.ttl.gz' -print0 | xargs -0 zcat", "format": "ttl", "parallel": "true" },
                     { "cmd": "find ../input_data/k10plus_data -maxdepth 1 -name '*.ttl.gz' -print0 | xargs -0 zcat", "format": "ttl", "parallel": "false" },
                     { "cmd": "tar -xzOf ../input_data/kpe_data/kpe_testdata_ttl.tar.gz", "format": "ttl", "parallel": "false" },
-                    { "cmd": "cat ../input_data/export_data/corr.nq", "format": "nq"},
+                    { "cmd": "cat ../input_data/export_data/relations.nq", "format": "nq"},
                     { "cmd": "cat ../input_data/export_data/aggRel.ttl", "format": "ttl"},
                     { "cmd": "cat ../input_data/ontology.ttl", "format": "ttl"}]
 SETTINGS_JSON   = { "ascii-prefixes-only": false, "num-triples-per-batch": 1000000 }

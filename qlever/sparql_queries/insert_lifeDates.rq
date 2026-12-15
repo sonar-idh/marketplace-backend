@@ -12,4 +12,4 @@ INSERT {
        "unknown",
        CONCAT(COALESCE(STR(?b), "unknown"), "/", COALESCE(STR(?d), "unknown")))
     AS ?lifeDates)
-} # Update successful (insert triples: 476064, delete triples: 0)
+} 

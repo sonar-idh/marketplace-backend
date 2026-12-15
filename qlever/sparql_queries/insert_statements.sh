@@ -14,7 +14,6 @@ QUERIES=(  # order matters here: relations first, then dates
   insert_dates_K10plus.rq       
   insert_occupationLabels.rq
   insert_lifeDates.rq
-  insert_relationTypes.rq
 )
 
 for q in "${QUERIES[@]}"; do

@@ -17,7 +17,7 @@ INSERT {
   }
 } WHERE {
   {
-    SELECT ?record ?isRange (MIN(?y) AS ?minY) (MAX(?y) AS ?maxY) WHERE {
+    SELECT ?record ?isRange (MAX(?y1) AS ?beginY) (MAX(?y2) AS ?endY) WHERE {
       GRAPH ?record { ?record sonar:referenceSource "kalliope" } # only records with relations
       ?record rico:date ?raw .
       VALUES ?side { 1 2 }
@@ -39,12 +39,19 @@ INSERT {
       BIND(SUBSTR(CONCAT(REPLACE(?tok, "-", ""), "0000"), 1, 8) AS ?c) # Attach trailing 0000, shorten to 8 characters
       BIND(SUBSTR(?c, 1, 4) AS ?y) # Extract first 4 characters as year
 
+      # --- Keep track of the side: begin (before '/') and end (after '/') ---
+      BIND(IF(?side = 1, ?y, "") AS ?y1)
+      BIND(IF(?side = 2, ?y, "") AS ?y2)
+
     }
     GROUP BY ?record ?raw ?isRange
     HAVING (COUNT(?y) = 2) # if one date range boundary is invalid, no date triple will be added
   }
+  # --- Skip date ranges with begin year after end year (e.g. 1931/1930) ---
+  FILTER(?beginY <= ?endY)
+
   # ?unbound is never bound -> used to set variable value
-  BIND(IF(?isRange, ?unbound, STRDT(?minY, xsd:gYear)) AS ?year)
-  BIND(IF(?isRange, STRDT(?minY, xsd:gYear), ?unbound) AS ?yearBegin)
-  BIND(IF(?isRange, STRDT(?maxY, xsd:gYear), ?unbound) AS ?yearEnd)
+  BIND(IF(?isRange, ?unbound, STRDT(?beginY, xsd:gYear)) AS ?year)
+  BIND(IF(?isRange, STRDT(?beginY, xsd:gYear), ?unbound) AS ?yearBegin)
+  BIND(IF(?isRange, STRDT(?endY, xsd:gYear), ?unbound) AS ?yearEnd)
 }

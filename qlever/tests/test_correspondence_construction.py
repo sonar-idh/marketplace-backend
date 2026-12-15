@@ -34,13 +34,15 @@ def test_correspondence_relatonships(ds, run):
         PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
         ASK {
         GRAPH <https://kalliope-verbund.info/letter> {
-        <https://d-nb.info/gnd/A> sonar:wroteLetterTo <https://d-nb.info/gnd/B> .
-        <https://d-nb.info/gnd/B> sonar:receivedLetterFrom <https://d-nb.info/gnd/A> .
         <https://d-nb.info/gnd/B> sonar:hasCorrespondent <https://d-nb.info/gnd/A> .
         <https://d-nb.info/gnd/A> sonar:hasCorrespondent <https://d-nb.info/gnd/B> .
+        <https://kalliope-verbund.info/letter> a sonar:RelationEvidence .
         <https://kalliope-verbund.info/letter> sonar:referenceSource "kalliope" .
         <https://kalliope-verbund.info/letter> sonar:dateYear "1930"^^xsd:gYear .
-    } }""").askAnswer
+    }
+        <https://d-nb.info/gnd/A> a sonar:Agent .
+        <https://d-nb.info/gnd/B> a sonar:Agent .
+    }""").askAnswer
 
 
 # def test_lifedates_unknown_when_no_dates(ds, run):

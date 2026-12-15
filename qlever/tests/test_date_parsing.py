@@ -56,9 +56,9 @@ def test_single_date(ds, run, normal, year):
     "normal, begin, end",
     [
         ("1930/1931-06", "1930", "1931"),
-        ("19311231/1930", "1930", "1931"),  # begin and end switched
         ("  1930 / 1931 ", "1930", "1931"),
-        ("1930-01/1930-05", "1930", "1930"),  
+        ("1930-01/1930-05", "1930", "1930"),
+        ("1930-05/1930-01", "1930", "1930"),  # same year: only years are compared
     ],
 )
 def test_range(ds, run, normal, begin, end):
@@ -82,6 +82,8 @@ def test_range(ds, run, normal, begin, end):
         "1930/abc",
         "1930/1931/1932",
         "ca. 1930",
+        "1931/1930",  # begin and end switched
+        "19311231/1930",
     ],
 )
 def test_invalid(ds, run, normal):

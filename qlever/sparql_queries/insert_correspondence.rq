@@ -5,11 +5,13 @@ PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
 # Dates are added afterwards by insert_dates_Kalliope.rq.
 
 INSERT {
+  ?source a sonar:Agent .
+  ?target a sonar:Agent .
+
   GRAPH ?reference {
     ?source sonar:hasCorrespondent ?target .
     ?target sonar:hasCorrespondent ?source .
-    ?source sonar:wroteLetterTo ?target .
-    ?target sonar:receivedLetterFrom ?source .
+    ?reference a sonar:RelationEvidence .
     ?reference sonar:referenceSource "kalliope" .
   }
 } WHERE {
