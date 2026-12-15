@@ -6,14 +6,29 @@ RICO = Namespace("https://www.ica.org/standards/RiC/ontology#")
 SONAR = Namespace("https://data.sbb.spk-berlin.de/sonar/id/")
 
 REC = URIRef("https://kalliope-verbund.info/letter") # Dummy-Record
+GND_A = URIRef("https://d-nb.info/gnd/A")
+GND_B = URIRef("https://d-nb.info/gnd/B")
+
+
+def add_letter(ds, normal):
+    """Letter with relation; insert_dates_Kalliope.rq only handles records with relation graph."""
+    ds.add((REC, RICO.hasAuthor, GND_A))
+    ds.add((REC, RICO.hasAddressee, GND_B))
+    ds.add((REC, RICO.date, Literal(normal)))
+
+
+def run_dates(ds, run):
+    run(ds, "insert_correspondence.rq", "insert_dates_Kalliope.rq")
 
 
 def years(ds):
+    g = ds.graph(REC)
+
     def get(p):
-        return {str(o) for o in ds.objects(REC, p)}
+        return {str(o) for o in g.objects(REC, p)}
 
     for p in (SONAR.dateYear, SONAR.dateYearBegin, SONAR.dateYearEnd):
-        for o in ds.objects(REC, p):
+        for o in g.objects(REC, p):
             assert o.datatype == XSD.gYear
     return get(SONAR.dateYear), get(SONAR.dateYearBegin), get(SONAR.dateYearEnd)
 
@@ -32,8 +47,8 @@ def years(ds):
     ],
 )
 def test_single_date(ds, run, normal, year):
-    ds.add((REC, RICO.date, Literal(normal)))
-    run(ds, "insert_dates.rq")
+    add_letter(ds, normal)
+    run_dates(ds, run)
     assert years(ds) == ({year}, set(), set())
 
 
@@ -47,8 +62,8 @@ def test_single_date(ds, run, normal, year):
     ],
 )
 def test_range(ds, run, normal, begin, end):
-    ds.add((REC, RICO.date, Literal(normal)))
-    run(ds, "insert_dates.rq")
+    add_letter(ds, normal)
+    run_dates(ds, run)
     assert years(ds) == (set(), {begin}, {end})
 
 
@@ -70,6 +85,12 @@ def test_range(ds, run, normal, begin, end):
     ],
 )
 def test_invalid(ds, run, normal):
-    ds.add((REC, RICO.date, Literal(normal)))
-    run(ds, "insert_dates.rq")
+    add_letter(ds, normal)
+    run_dates(ds, run)
     assert years(ds) == (set(), set(), set())
+
+
+def test_no_date_without_relation(ds, run):
+    ds.add((REC, RICO.date, Literal("1934")))  # no author/addressee
+    run_dates(ds, run)
+    assert not any(ds.triples((REC, SONAR.dateYear, None)))

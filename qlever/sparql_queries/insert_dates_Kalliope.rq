@@ -2,19 +2,23 @@ PREFIX rico:  <https://www.ica.org/standards/RiC/ontology#>
 PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
 PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
 
-# Derives dateYear values as xsd:gYear from rico:date (EAD unitdate/@normal) and inserts them in the default graph:
+# Derives dateYear values as xsd:gYear from rico:date (EAD unitdate/@normal) and inserts them in the reference graph:
 #   Singular date -> sonar:dateYear
-#   Date range     -> sonar:dateYearBegin / sonar:dateYearEnd
+#   Interval     -> sonar:dateYearBegin / sonar:dateYearEnd
+# Only records with a Kalliope relation graph are handled: insert_correspondence.rq must run before.
 
 # Every value is split into two part via VALUES ?side (before '/' and after, without '/' the same token two times);
 
 INSERT {
-  ?record sonar:dateYear ?year .
-  ?record sonar:dateYearBegin ?yearBegin .
-  ?record sonar:dateYearEnd ?yearEnd .
+  GRAPH ?record {
+    ?record sonar:dateYear ?year .
+    ?record sonar:dateYearBegin ?yearBegin .
+    ?record sonar:dateYearEnd ?yearEnd .
+  }
 } WHERE {
   {
     SELECT ?record ?isRange (MIN(?y) AS ?minY) (MAX(?y) AS ?maxY) WHERE {
+      GRAPH ?record { ?record sonar:referenceSource "kalliope" } # only records with relations
       ?record rico:date ?raw .
       VALUES ?side { 1 2 }
 

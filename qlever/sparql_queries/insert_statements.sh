@@ -6,11 +6,12 @@ cd "$(dirname "$0")"
 ENDPOINT="${QLEVER_ENDPOINT:-http://localhost:7019}"
 TOKEN="${QLEVER_ACCESS_TOKEN:?QLEVER_ACCESS_TOKEN nicht gesetzt}"
 
-QUERIES=(  # order matters here
+QUERIES=(  # order matters here: relations first, then dates 
   insert_correspondence.rq
   insert_coeditors.rq
   insert_coauthors.rq
-  insert_dates.rq
+  insert_dates_Kalliope.rq           
+  insert_dates_K10plus.rq       
   insert_occupationLabels.rq
   insert_lifeDates.rq
   insert_relationTypes.rq

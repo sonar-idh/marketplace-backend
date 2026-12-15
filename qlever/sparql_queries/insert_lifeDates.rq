@@ -1,9 +1,10 @@
+PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
 PREFIX gndo: <https://d-nb.info/standards/elementset/gnd#>
 INSERT {
-  ?source <info:lifeDates> ?lifeDates .
+  ?source sonar:lifeDates ?lifeDates .
 } WHERE {
   ?source ?r ?target .
-  VALUES ?r {<info:hasCorrespondent> <info:hasCoEditor> <info:hasCoAuthor> }
+  VALUES ?r {sonar:hasCorrespondent sonar:hasCoEditor sonar:hasCoAuthor }
   OPTIONAL { ?source gndo:dateOfBirth ?b }
   OPTIONAL { ?source gndo:dateOfDeath ?d }
   BIND(

@@ -1,0 +1,88 @@
+PREFIX bf:    <http://id.loc.gov/ontologies/bibframe/>
+PREFIX bflc:  <http://id.loc.gov/ontologies/bflc/>
+PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+# Derives the earliest normalized date per k10plus reference (bf:Work) and inserts it in the reference graph:
+#   Singular date -> sonar:dateYear
+#   Interval -> sonar:dateYearBegin / sonar:dateYearEnd
+#   bflc:simpleDate of the same bf:provisionActivity -> sonar:simpleDate
+# Only works with a k10plus relation graph are handled: insert_coauthors.rq and insert_coeditors.rq must run before.
+
+# Only bf:date (EDTF) is handled as normalized date. bflc:simpleDate contains free text and is only kept for the same bf:provisionActivity. If no valid bf:date exists, only one simpleDate is kept.
+
+# The subquery builds a fixed length key for each bf:provisionActivity candidate, which is then used to identify the earliest valid normalized date value. Singular dates and intervals are considered respectively. MIN() over this key selects the earliest valid date and keeps all of its parts (year, begin, end, simpleDate) together.
+
+INSERT {
+  GRAPH ?reference {
+    ?reference sonar:dateYear ?dateYear ;
+      sonar:dateYearBegin ?dateYearBegin ;
+      sonar:dateYearEnd ?dateYearEnd ;
+      sonar:simpleDate ?simpleDate .
+  }
+} WHERE {
+  {
+    SELECT ?reference (MIN(?key) AS ?chosen) WHERE {
+
+      # 1. Only works with relations from insert_coauthors.rq / insert_coeditors.rq
+
+      GRAPH ?reference { ?reference sonar:referenceSource "k10plus" }
+      ?instance a bf:Instance ; bf:instanceOf ?reference ; bf:provisionActivity ?activity .
+      ?activity a bf:Publication .
+
+      # 2. bf:date as normalized date, bflc:simpleDate as date string for display
+
+      OPTIONAL { ?activity bf:date ?referenceDate . FILTER(isLiteral(?referenceDate)) }
+      OPTIONAL { ?activity bflc:simpleDate ?originalDate . FILTER(isLiteral(?originalDate) && REGEX(STR(?originalDate), "\\S")) }
+      BIND(COALESCE(STR(?referenceDate), "") AS ?value)
+      BIND(COALESCE(STR(?originalDate), "") AS ?display)
+
+      # 3. Supported EDTF formats: 1983 | 1885/1898 | 1870/9999 | 18XX/XXXX | 1885/..
+
+      BIND(REGEX(?value, "^[0-9]{4}$") AS ?single)
+      BIND(REGEX(?value, "^([0-9]{4}|[0-9]{2}XX)/([0-9]{4}|XXXX|[.][.])$") AS ?interval)
+      BIND(STRBEFORE(?value, "/") AS ?left)
+      BIND(STRAFTER(?value, "/") AS ?right)
+      BIND(IF(?single, ?value, "----") AS ?y)
+      BIND(IF(?interval, REPLACE(?left, "X", "0"), "----") AS ?b0) # Intervals starting with 19XX are resolved to 1900
+
+      # 4. Intervals ending with 9999, XXXX and .. are treated as unspecified endings
+
+      BIND(IF(?interval && REGEX(?right, "^[0-9]{4}$") && ?right != "9999", ?right, "----") AS ?e0)
+
+      # 5. Intervals with begin after end are treated as having no valid date
+
+      BIND((?b0 = "----" || ?e0 = "----" || xsd:integer(?b0) <= xsd:integer(?e0)) AS ?valid)
+      BIND(IF(?valid, ?b0, "----") AS ?b)
+      BIND(IF(?valid, ?e0, "----") AS ?e)
+
+      # 6. Candidates without valid dateYear or dateYearBegin get sort year 9999 (lowest priority)
+
+      BIND(IF(?y != "----", ?y, IF(?b != "----", ?b, "9999")) AS ?sortYear)
+
+      # 7. Mark candidates with bflc:simpleDate (on equal sort year, the candidate with simpleDate wins)
+
+      BIND(IF(?display != "", "0", "1") AS ?noDisplay)
+
+      # 8. Drop candidates with neither valid date nor bflc:simpleDate
+
+      FILTER(?sortYear != "9999" || ?display != "")
+
+      # 9. Fixed length key: sort year (4), without simpleDate (1), dateYear (4), dateYearBegin (4), dateYearEnd (4), simpleDate (rest)
+
+      BIND(CONCAT(?sortYear, ?noDisplay, ?y, ?b, ?e, ?display) AS ?key)
+    }
+    GROUP BY ?reference
+  }
+
+  # 10. Split the chosen key; "----" leads to no triple
+  # ?unbound is never bound -> used to leave a variable unbound
+
+  BIND(SUBSTR(?chosen, 6, 4) AS ?selectedYear)
+  BIND(SUBSTR(?chosen, 10, 4) AS ?selectedBegin)
+  BIND(SUBSTR(?chosen, 14, 4) AS ?selectedEnd)
+  BIND(IF(REGEX(?selectedYear, "^[0-9]{4}$"), STRDT(?selectedYear, xsd:gYear), ?unbound) AS ?dateYear)
+  BIND(IF(REGEX(?selectedBegin, "^[0-9]{4}$"), STRDT(?selectedBegin, xsd:gYear), ?unbound) AS ?dateYearBegin)
+  BIND(IF(REGEX(?selectedEnd, "^[0-9]{4}$"), STRDT(?selectedEnd, xsd:gYear), ?unbound) AS ?dateYearEnd)
+  BIND(IF(STRLEN(?chosen) > 17, SUBSTR(?chosen, 18), ?unbound) AS ?simpleDate)
+}

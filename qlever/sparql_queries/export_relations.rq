@@ -1,7 +1,9 @@
+PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
+
 SELECT ?s ?p ?o ?g WHERE {
   GRAPH ?g { ?s ?p ?o }
   VALUES ?p {
-    <info:hasCorrespondent> <info:wroteLetterTo> <info:receivedLetterFrom>
-    <info:date> <info:referenceSource> <info:hasCoAuthor> <info:hasCoEditor>
+    sonar:hasCorrespondent sonar:wroteLetterTo sonar:receivedLetterFrom
+    sonar:dateYear sonar:dateYearBegin sonar:dateYearEnd sonar:simpleDate sonar:referenceSource sonar:hasCoAuthor sonar:hasCoEditor
   }
 }

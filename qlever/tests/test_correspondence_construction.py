@@ -2,7 +2,7 @@ PREFIXES = """
 @prefix rico: <https://www.ica.org/standards/RiC/ontology#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xs:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 @prefix sonar: <https://data.sbb.spk-berlin.de/sonar/id/> .
 @prefix gnd: <https://d-nb.info/gnd/> .
 @prefix isil: <https://isil.staatsbibliothek-berlin.de/isil/> .
@@ -18,20 +18,28 @@ def test_correspondence_relatonships(ds, run):
         kpe:letter a rico:Record; 
             rico:hasAuthor gnd:A ;
             rico:hasAddressee gnd:B ;
-            rico:beginningDate "1900-01-01"^^xs:date .
+            rico:date "19300809" .
     """,
         format="turtle",
     )
 
-    run(ds, "insert_correspondence.rq")
+    run(
+        ds,
+        "insert_correspondence.rq",
+        "insert_dates_Kalliope.rq",
+    )
 
-    assert ds.query("""ASK { GRAPH <https://kalliope-verbund.info/letter> {
-        <https://d-nb.info/gnd/A> <info:wroteLetterTo> <https://d-nb.info/gnd/B> .
-        <https://d-nb.info/gnd/B> <info:receivedLetterFrom> <https://d-nb.info/gnd/A> .
-        <https://d-nb.info/gnd/B> <info:hasCorrespondent> <https://d-nb.info/gnd/A> .
-        <https://d-nb.info/gnd/A> <info:hasCorrespondent> <https://d-nb.info/gnd/B> .
-        <https://kalliope-verbund.info/letter> <info:referenceSource> "kalliope" .
-        <https://kalliope-verbund.info/letter> <info:date> "1900-01-01"^^xsd:date .
+    assert ds.query("""
+        PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+        PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
+        ASK {
+        GRAPH <https://kalliope-verbund.info/letter> {
+        <https://d-nb.info/gnd/A> sonar:wroteLetterTo <https://d-nb.info/gnd/B> .
+        <https://d-nb.info/gnd/B> sonar:receivedLetterFrom <https://d-nb.info/gnd/A> .
+        <https://d-nb.info/gnd/B> sonar:hasCorrespondent <https://d-nb.info/gnd/A> .
+        <https://d-nb.info/gnd/A> sonar:hasCorrespondent <https://d-nb.info/gnd/B> .
+        <https://kalliope-verbund.info/letter> sonar:referenceSource "kalliope" .
+        <https://kalliope-verbund.info/letter> sonar:dateYear "1930"^^xsd:gYear .
     } }""").askAnswer
 
 
@@ -43,6 +51,6 @@ def test_correspondence_relatonships(ds, run):
 
 #     run(ds, "insert_correspondence.rq", "insert_lifeDates.rq")
 
-#     got = {(str(s), str(o)) for s, _, o, _ in ds.quads((None, URIRef("info:lifeDates"), None, None))}
+#     got = {(str(s), str(o)) for s, _, o, _ in ds.quads((None, SONAR.lifeDates, None, None))}
 #     assert got == {("https://d-nb.info/gnd/A", "1850/unknown"),
 #                    ("https://d-nb.info/gnd/B", "unknown")}

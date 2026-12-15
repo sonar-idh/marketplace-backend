@@ -1,15 +1,18 @@
 PREFIX rico: <https://www.ica.org/standards/RiC/ontology#>
+PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
+
+# Inserts correspondence relations from Kalliope letters (rico:Record).
+# Dates are added afterwards by insert_dates_Kalliope.rq.
+
 INSERT {
   GRAPH ?reference {
-    ?source <info:hasCorrespondent> ?target .
-    ?target <info:hasCorrespondent> ?source .
-    ?source <info:wroteLetterTo> ?target .
-    ?target <info:receivedLetterFrom> ?source .
-    ?reference <info:date> ?referenceDate .
-    ?reference <info:referenceSource> "kalliope" .
+    ?source sonar:hasCorrespondent ?target .
+    ?target sonar:hasCorrespondent ?source .
+    ?source sonar:wroteLetterTo ?target .
+    ?target sonar:receivedLetterFrom ?source .
+    ?reference sonar:referenceSource "kalliope" .
   }
 } WHERE {
   ?reference rico:hasAuthor ?source .
   ?reference rico:hasAddressee ?target .
-  OPTIONAL { ?reference rico:beginningDate ?referenceDate . }
 }

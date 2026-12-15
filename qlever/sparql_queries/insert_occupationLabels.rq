@@ -1,15 +1,16 @@
-DELETE WHERE { ?s <info:occupationLabels> ?o } ; # GROUP_CONCAT is not idempotent; creates different aggregated strings in different runs
+PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
+DELETE WHERE { ?s sonar:occupationLabels ?o } ; # GROUP_CONCAT is not idempotent; creates different aggregated strings in different runs
 
 PREFIX gnd: <https://d-nb.info/standards/elementset/gnd#>
 INSERT {
-  ?source <info:occupationLabels> ?labels .
+  ?source sonar:occupationLabels ?labels .
 } WHERE {
   {
     SELECT ?source (GROUP_CONCAT(DISTINCT ?l; SEPARATOR="|") AS ?labels)
     WHERE {
       ?source ?r ?target .
-      VALUES ?r {<info:hasCorrespondent> <info:hasCoEditor> <info:hasCoAuthor> }
-      ?source gnd:professionOrOccupation ?blank . # Berufs-Sachbegriffe haengen an Blank Node
+      VALUES ?r {sonar:hasCorrespondent sonar:hasCoEditor sonar:hasCoAuthor }
+      ?source gnd:professionOrOccupation ?blank . # Occupation subject headings are tied to Blank Node
       ?blank ?p ?occ .
       ?occ gnd:preferredNameForTheSubjectHeading ?l .
     }

@@ -1,5 +1,7 @@
+PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
+
 CONSTRUCT { ?s ?p ?o }
 WHERE {
-  VALUES ?p { <info:occupationLabels> <info:lifeDates> }
+  VALUES ?p { sonar:occupationLabels sonar:lifeDates }
   ?s ?p ?o
 }
