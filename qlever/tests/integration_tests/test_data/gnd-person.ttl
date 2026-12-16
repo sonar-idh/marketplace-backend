@@ -1,0 +1,1162 @@
+@prefix schema: <http://schema.org/> .
+@prefix gndo: <https://d-nb.info/standards/elementset/gnd#> .
+@prefix lib: <http://purl.org/library/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix editeur: <https://ns.editeur.org/thema/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix umbel: <http://umbel.org/umbel#> .
+@prefix naf: <https://id.loc.gov/authorities/names/> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix rdau: <http://rdaregistry.info/Elements/u/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix thesoz: <http://lod.gesis.org/thesoz/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix isbd: <http://iflastandards.info/ns/isbd/elements/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix mesh: <http://id.nlm.nih.gov/mesh/vocab#> .
+@prefix ram: <https://data.bnf.fr/ark:/12148/> .
+@prefix mo: <http://purl.org/ontology/mo/> .
+@prefix marcRole: <http://id.loc.gov/vocabulary/relators/> .
+@prefix agrelon: <https://d-nb.info/standards/elementset/agrelon#> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
+@prefix nsogg: <https://purl.org/bncf/tid/> .
+@prefix dnbt: <https://d-nb.info/standards/elementset/dnb#> .
+@prefix dbp: <http://dbpedia.org/property/> .
+@prefix embne: <https://datos.bne.es/resource/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dnb_intern: <http://dnb.de/> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix v: <http://www.w3.org/2006/vcard/ns#> .
+@prefix cidoc: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dcatde: <http://dcat-ap.de/def/dcatde/> .
+@prefix ebu: <http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#> .
+@prefix wdrs: <http://www.w3.org/2007/05/powder-s#> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix gbv: <http://purl.org/ontology/gbv/> .
+@prefix agrovoc: <https://aims.fao.org/aos/agrovoc/> .
+@prefix lcsh: <https://id.loc.gov/authorities/subjects/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+
+# GND Explorer: Alban Berg
+
+
+<https://d-nb.info/gnd/118509322> a gndo:DifferentiatedPerson;
+  wdrs:describedby <https://d-nb.info/gnd/118509322/about> .
+
+<https://d-nb.info/gnd/118509322/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2025-07-16T17:03:16.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/118509322> gndo:gndIdentifier "118509322";
+  foaf:page <https://de.wikipedia.org/wiki/Alban_Berg>;
+  owl:sameAs <https://dbpedia.org/resource/Alban_Berg>, <http://viaf.org/viaf/37101072>,
+    <https://isni.org/isni/0000000120959444>, <http://www.wikidata.org/entity/Q78475>,
+    <http://id.loc.gov/rwo/agents/n50007790>;
+  gndo:oldAuthorityNumber "(DE-588)185809839";
+  owl:sameAs <https://d-nb.info/gnd/185809839>;
+  dnbt:deprecatedUri "https://d-nb.info/gnd/185809839";
+  gndo:oldAuthorityNumber "(DE-588a)185809839", "(DE-588a)118509322", "(DE-588a)134326571",
+    "(DE-101c)310016576", "(DE-588c)4005594-2";
+  gndo:variantNameForThePerson "Berg, Alban Maria Johannes";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15896274 .
+
+_:node1k904sdp7x15896274 gndo:forename "Alban Maria Johannes";
+  gndo:surname "Berg" .
+
+<https://d-nb.info/gnd/118509322> gndo:fullerFormOfNameOfThePerson _:node1k904sdp7x15896275 .
+
+_:node1k904sdp7x15896275 gndo:forename "Alban Maria Johannes";
+  gndo:surname "Berg";
+  a gndo:FullerFormOfNameOfThePerson .
+
+<https://d-nb.info/gnd/118509322> gndo:variantNameForThePerson "Berg, Albano Maria Johannes";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15896276 .
+
+_:node1k904sdp7x15896276 gndo:forename "Albano Maria Johannes";
+  gndo:surname "Berg" .
+
+<https://d-nb.info/gnd/118509322> gndo:variantNameForThePerson "Berg, A.";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15896277 .
+
+_:node1k904sdp7x15896277 gndo:forename "A.";
+  gndo:surname "Berg" .
+
+<https://d-nb.info/gnd/118509322> gndo:variantNameForThePerson "Bei er ge";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15896278 .
+
+_:node1k904sdp7x15896278 gndo:personalName "Bei er ge" .
+
+<https://d-nb.info/gnd/118509322> gndo:variantNameForThePerson "Beierge";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15896279 .
+
+_:node1k904sdp7x15896279 gndo:personalName "Beierge" .
+
+<https://d-nb.info/gnd/118509322> gndo:variantNameForThePerson "BergDE-18";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15896280 .
+
+_:node1k904sdp7x15896280 gndo:forename "Alban Maria Johannes";
+  gndo:surname "Berg" .
+
+<https://d-nb.info/gnd/118509322> gndo:variantNameForThePerson "Berg, Alban Maria Johannes";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15896281 .
+
+_:node1k904sdp7x15896281 gndo:forename "Alban Maria Johannes";
+  gndo:surname "Berg" .
+
+<https://d-nb.info/gnd/118509322> gndo:preferredNameForThePerson "Berg, Alban";
+  gndo:preferredNameEntityForThePerson _:node1k904sdp7x15896282 .
+
+_:node1k904sdp7x15896282 gndo:forename "Alban";
+  gndo:surname "Berg" .
+
+<https://d-nb.info/gnd/118509322> gndo:familialRelationship <https://d-nb.info/gnd/116129816>;
+  agrelon:hasSibling <https://d-nb.info/gnd/116129816>;
+  gndo:hasRelation _:node1k904sdp7x15896283 .
+
+_:node1k904sdp7x15896283 agrelon:hasSibling <https://d-nb.info/gnd/116129816>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118509322> gndo:familialRelationship <https://d-nb.info/gnd/1303866544>;
+  agrelon:hasSibling <https://d-nb.info/gnd/1303866544>;
+  gndo:hasRelation _:node1k904sdp7x15896284 .
+
+_:node1k904sdp7x15896284 agrelon:hasSibling <https://d-nb.info/gnd/1303866544>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118509322> gndo:familialRelationship <https://d-nb.info/gnd/116129573>;
+  agrelon:hasSpouse <https://d-nb.info/gnd/116129573>;
+  gndo:hasRelation _:node1k904sdp7x15896285 .
+
+_:node1k904sdp7x15896285 agrelon:hasSpouse <https://d-nb.info/gnd/116129573>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118509322> gndo:acquaintanceshipOrFriendship <https://d-nb.info/gnd/123674255>;
+  gndo:hasRelation _:node1k904sdp7x15896286 .
+
+_:node1k904sdp7x15896286 gndo:acquaintanceshipOrFriendship <https://d-nb.info/gnd/123674255>;
+  gndo:functionOrRoleAsLiteral "Muse";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118509322> gndo:professionalRelationship <https://d-nb.info/gnd/118610023>;
+  agrelon:hasTeacher <https://d-nb.info/gnd/118610023>;
+  gndo:hasRelation _:node1k904sdp7x15896287 .
+
+_:node1k904sdp7x15896287 agrelon:hasTeacher <https://d-nb.info/gnd/118610023>;
+  a gndo:Relationship, gndo:Relationship .
+
+<https://d-nb.info/gnd/118509322> gndo:professionalRelationship <https://d-nb.info/gnd/104016124>;
+  gndo:hasRelation _:node1k904sdp7x15896288 .
+
+_:node1k904sdp7x15896288 gndo:professionalRelationship <https://d-nb.info/gnd/104016124>;
+  gndo:functionOrRoleAsLiteral "Schüler";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118509322> gndo:hasRelation _:node1k904sdp7x15896289 .
+
+_:node1k904sdp7x15896289 a gndo:Relationship .
+
+<https://d-nb.info/gnd/118509322> gndo:familialRelationship _:node1k904sdp7x15896290 .
+
+_:node1k904sdp7x15896290 gndo:forename "Conrad";
+  gndo:surname "Berg" .
+
+<https://d-nb.info/gnd/118509322> gndo:hasRelation _:node1k904sdp7x15896291 .
+
+_:node1k904sdp7x15896291 a gndo:Relationship .
+
+<https://d-nb.info/gnd/118509322> gndo:familialRelationship _:node1k904sdp7x15896292 .
+
+_:node1k904sdp7x15896292 gndo:forename "Johanna Maria Anna";
+  gndo:surname "Braun" .
+
+<https://d-nb.info/gnd/118509322> gndo:hasRelation _:node1k904sdp7x15896293 .
+
+_:node1k904sdp7x15896293 gndo:functionOrRoleAsLiteral "Ehepartnerin";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118509322> gndo:familialRelationship _:node1k904sdp7x15896294 .
+
+_:node1k904sdp7x15896294 gndo:forename "Helene";
+  gndo:surname "Nakowska" .
+
+<https://d-nb.info/gnd/118509322> gndo:familialRelationship <https://d-nb.info/gnd/1371659427>;
+  gndo:hasRelation _:node1k904sdp7x15896295 .
+
+_:node1k904sdp7x15896295 gndo:familialRelationship <https://d-nb.info/gnd/1371659427>;
+  gndo:functionOrRoleAsLiteral "uneheliche leibliche Tochter";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118509322> gndo:gender <https://d-nb.info/standards/vocab/gnd/gender#male>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#14.4p>;
+  gndo:geographicAreaCode <https://d-nb.info/standards/vocab/gnd/geographic-area-code#XA-AT>,
+    <https://d-nb.info/standards/vocab/gnd/geographic-area-code#XA-DE>;
+  wdrs:describedby <https://d-nb.info/gnd/118509322/about> .
+
+<https://d-nb.info/gnd/118509322/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+<https://d-nb.info/gnd/118509322> gndo:biographicalOrHistoricalInformation "1915-1918 in der österreichischen Armee, davon Einflüsse in der Oper \"Wozzeck\""@de;
+  gndo:placeOfBirth <https://d-nb.info/gnd/4066009-6>;
+  gndo:placeOfDeath <https://d-nb.info/gnd/4066009-6>;
+  gndo:placeOfActivity <https://d-nb.info/gnd/4066009-6>;
+  owl:sameAs <https://www.filmportal.de/3810408D4AAE4B1AA58CBB7FD918DE8F>;
+  gndo:professionOrOccupation _:node1k904sdp7x15896296 .
+
+_:node1k904sdp7x15896296 a rdf:Seq;
+  rdf:_1 <https://d-nb.info/gnd/4032009-1> .
+
+<https://d-nb.info/gnd/118509322> gndo:dateOfBirth "1885-02-09"^^xsd:date;
+  gndo:dateOfDeath "1935-12-24"^^xsd:date .
+
+
+# GND Explorer: Arnold Schönberg
+
+
+<https://d-nb.info/gnd/118610023> a gndo:DifferentiatedPerson;
+  owl:sameAs <https://isni.org/isni/0000000070535669>;
+  wdrs:describedby <https://d-nb.info/gnd/118610023/about> .
+
+<https://d-nb.info/gnd/118610023/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2026-03-09T13:52:37.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/118610023> gndo:gndIdentifier "118610023";
+  foaf:page <https://de.wikipedia.org/wiki/Arnold_Sch%C3%B6nberg>;
+  owl:sameAs <https://dbpedia.org/resource/Arnold_Schoenberg>, <http://viaf.org/viaf/12492826>,
+    <https://isni.org/isni/000000012095618X>, <http://www.wikidata.org/entity/Q154770>,
+    <http://id.loc.gov/rwo/agents/n80032780>;
+  gndo:oldAuthorityNumber "(DE-588)186030223";
+  owl:sameAs <https://d-nb.info/gnd/186030223>;
+  dnbt:deprecatedUri "https://d-nb.info/gnd/186030223";
+  gndo:oldAuthorityNumber "(DE-588a)186030223", "(DE-588a)118610023", "(DE-588a)134514300",
+    "(DE-101c)310204305", "(DE-588c)4053111-9";
+  gndo:variantNameForThePerson "Schönberg, A.";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15897928 .
+
+_:node1k904sdp7x15897928 gndo:forename "A.";
+  gndo:surname "Schönberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:variantNameForThePerson "Schönberg";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15897929 .
+
+_:node1k904sdp7x15897929 gndo:personalName "Schönberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:variantNameForThePerson "Schoenberg";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15897930 .
+
+_:node1k904sdp7x15897930 gndo:personalName "Schoenberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:variantNameForThePerson "Schenberg, A.";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15897931 .
+
+_:node1k904sdp7x15897931 gndo:forename "A.";
+  gndo:surname "Schenberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:variantNameForThePerson "Šënberg, Arnolʹd";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15897932 .
+
+_:node1k904sdp7x15897932 gndo:forename "Arnolʹd";
+  gndo:surname "Šënberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:variantNameForThePerson "Šenberg, Arnol'd";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15897933 .
+
+_:node1k904sdp7x15897933 gndo:forename "Arnol'd";
+  gndo:surname "Šenberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:variantNameForThePerson "Shenberg, Arnolʹd";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15897934 .
+
+_:node1k904sdp7x15897934 gndo:forename "Arnolʹd";
+  gndo:surname "Shenberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:variantNameForThePerson "Shenberg, A.";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15897935 .
+
+_:node1k904sdp7x15897935 gndo:forename "A.";
+  gndo:surname "Shenberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:variantNameForThePerson "Schönberg, Arnold Franz Walter";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15897936 .
+
+_:node1k904sdp7x15897936 gndo:forename "Arnold Franz Walter";
+  gndo:surname "Schönberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:fullerFormOfNameOfThePerson _:node1k904sdp7x15897937 .
+
+_:node1k904sdp7x15897937 gndo:forename "Arnold Franz Walter";
+  gndo:surname "Schönberg";
+  a gndo:FullerFormOfNameOfThePerson .
+
+<https://d-nb.info/gnd/118610023> gndo:variantNameForThePerson "Schoenberg, Arnold";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15897938 .
+
+_:node1k904sdp7x15897938 gndo:forename "Arnold";
+  gndo:surname "Schoenberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:variantNameForThePerson "SchönbergDE-18";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15897939 .
+
+_:node1k904sdp7x15897939 gndo:forename "Arnold Franz Walter";
+  gndo:surname "Schönberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:variantNameForThePerson "Schönberg, Arnold Franz Walter";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x15897940 .
+
+_:node1k904sdp7x15897940 gndo:forename "Arnold Franz Walter";
+  gndo:surname "Schönberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:preferredNameForThePerson "Schönberg, Arnold";
+  gndo:preferredNameEntityForThePerson _:node1k904sdp7x15897941 .
+
+_:node1k904sdp7x15897941 gndo:forename "Arnold";
+  gndo:surname "Schönberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship <https://d-nb.info/gnd/1013622030>;
+  agrelon:hasParent <https://d-nb.info/gnd/1013622030>;
+  gndo:hasRelation _:node1k904sdp7x15897942 .
+
+_:node1k904sdp7x15897942 agrelon:hasParent <https://d-nb.info/gnd/1013622030>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship <https://d-nb.info/gnd/101364302X>;
+  agrelon:hasSibling <https://d-nb.info/gnd/101364302X>;
+  gndo:hasRelation _:node1k904sdp7x15897943 .
+
+_:node1k904sdp7x15897943 agrelon:hasSibling <https://d-nb.info/gnd/101364302X>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship <https://d-nb.info/gnd/119318628>;
+  gndo:hasRelation _:node1k904sdp7x15897944 .
+
+_:node1k904sdp7x15897944 gndo:familialRelationship <https://d-nb.info/gnd/119318628>;
+  gndo:functionOrRoleAsLiteral "1. Ehefrau";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship <https://d-nb.info/gnd/117054208>;
+  agrelon:hasChild <https://d-nb.info/gnd/117054208>;
+  gndo:hasRelation _:node1k904sdp7x15897945 .
+
+_:node1k904sdp7x15897945 agrelon:hasChild <https://d-nb.info/gnd/117054208>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship <https://d-nb.info/gnd/136986374>;
+  agrelon:hasChild <https://d-nb.info/gnd/136986374>;
+  gndo:hasRelation _:node1k904sdp7x15897946 .
+
+_:node1k904sdp7x15897946 agrelon:hasChild <https://d-nb.info/gnd/136986374>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship <https://d-nb.info/gnd/136883591>;
+  agrelon:hasGrandChild <https://d-nb.info/gnd/136883591>;
+  gndo:hasRelation _:node1k904sdp7x15897947 .
+
+_:node1k904sdp7x15897947 agrelon:hasGrandChild <https://d-nb.info/gnd/136883591>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:professionalRelationship <https://d-nb.info/gnd/118509322>;
+  gndo:hasRelation _:node1k904sdp7x15897948 .
+
+_:node1k904sdp7x15897948 gndo:professionalRelationship <https://d-nb.info/gnd/118509322>;
+  gndo:functionOrRoleAsLiteral "Schüler";
+  a gndo:Relationship;
+  gndo:functionOrRoleAsLiteral "Korrespondenzpartner";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:professionalRelationship <https://d-nb.info/gnd/118629786>;
+  gndo:hasRelation _:node1k904sdp7x15897949 .
+
+_:node1k904sdp7x15897949 gndo:professionalRelationship <https://d-nb.info/gnd/118629786>;
+  gndo:functionOrRoleAsLiteral "Schüler";
+  a gndo:Relationship;
+  gndo:functionOrRoleAsLiteral "Korrespondenzpartner";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:professionalRelationship <https://d-nb.info/gnd/1062341996>;
+  gndo:hasRelation _:node1k904sdp7x15897950 .
+
+_:node1k904sdp7x15897950 gndo:professionalRelationship <https://d-nb.info/gnd/1062341996>;
+  gndo:functionOrRoleAsLiteral "Schüler";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:professionalRelationship <https://d-nb.info/gnd/143570714>;
+  gndo:hasRelation _:node1k904sdp7x15897951 .
+
+_:node1k904sdp7x15897951 gndo:professionalRelationship <https://d-nb.info/gnd/143570714>;
+  gndo:functionOrRoleAsLiteral "Schüler";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:professionalRelationship <https://d-nb.info/gnd/128125505X>;
+  gndo:hasRelation _:node1k904sdp7x15897952 .
+
+_:node1k904sdp7x15897952 gndo:professionalRelationship <https://d-nb.info/gnd/128125505X>;
+  gndo:functionOrRoleAsLiteral "Schüler";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:professionalRelationship <https://d-nb.info/gnd/119388936>;
+  gndo:hasRelation _:node1k904sdp7x15897953 .
+
+_:node1k904sdp7x15897953 gndo:professionalRelationship <https://d-nb.info/gnd/119388936>;
+  gndo:functionOrRoleAsLiteral "Schüler";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:correspondent <https://d-nb.info/gnd/131371037>;
+  gndo:hasRelation _:node1k904sdp7x15897954 .
+
+_:node1k904sdp7x15897954 gndo:correspondent <https://d-nb.info/gnd/131371037> .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship <https://d-nb.info/gnd/116860146>;
+  gndo:hasRelation _:node1k904sdp7x15897955 .
+
+_:node1k904sdp7x15897955 gndo:familialRelationship <https://d-nb.info/gnd/116860146>;
+  gndo:functionOrRoleAsLiteral "2. Ehefrau";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:correspondent <https://d-nb.info/gnd/11863643X>;
+  gndo:hasRelation _:node1k904sdp7x15897956 .
+
+_:node1k904sdp7x15897956 gndo:correspondent <https://d-nb.info/gnd/11863643X> .
+
+<https://d-nb.info/gnd/118610023> gndo:hasRelation _:node1k904sdp7x15897957 .
+
+_:node1k904sdp7x15897957 gndo:functionOrRoleAsLiteral "Schwiegersohn";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship _:node1k904sdp7x15897958 .
+
+_:node1k904sdp7x15897958 gndo:forename "Luigi";
+  gndo:surname "Nono" .
+
+<https://d-nb.info/gnd/118610023> gndo:hasRelation _:node1k904sdp7x15897959 .
+
+_:node1k904sdp7x15897959 gndo:functionOrRoleAsLiteral "2. Ehepartner";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship _:node1k904sdp7x15897960 .
+
+_:node1k904sdp7x15897960 gndo:forename "Gertrud Bertha";
+  gndo:surname "Kolisch" .
+
+<https://d-nb.info/gnd/118610023> gndo:hasRelation _:node1k904sdp7x15897961 .
+
+_:node1k904sdp7x15897961 a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship _:node1k904sdp7x15897962 .
+
+_:node1k904sdp7x15897962 gndo:forename "Pauline";
+  gndo:surname "Nachod" .
+
+<https://d-nb.info/gnd/118610023> gndo:hasRelation _:node1k904sdp7x15897963 .
+
+_:node1k904sdp7x15897963 a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship _:node1k904sdp7x15897964 .
+
+_:node1k904sdp7x15897964 gndo:forename "Samuel";
+  gndo:surname "Schoenberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:hasRelation _:node1k904sdp7x15897965 .
+
+_:node1k904sdp7x15897965 a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship _:node1k904sdp7x15897966 .
+
+_:node1k904sdp7x15897966 gndo:forename "Georg";
+  gndo:surname "Schönberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:hasRelation _:node1k904sdp7x15897967 .
+
+_:node1k904sdp7x15897967 a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship _:node1k904sdp7x15897968 .
+
+_:node1k904sdp7x15897968 gndo:forename "Gertrude";
+  gndo:surname "Bunzel" .
+
+<https://d-nb.info/gnd/118610023> gndo:hasRelation _:node1k904sdp7x15897969 .
+
+_:node1k904sdp7x15897969 a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship _:node1k904sdp7x15897970 .
+
+_:node1k904sdp7x15897970 gndo:forename "Ronald";
+  gndo:surname "Schönberg" .
+
+<https://d-nb.info/gnd/118610023> gndo:hasRelation _:node1k904sdp7x15897971 .
+
+_:node1k904sdp7x15897971 gndo:functionOrRoleAsLiteral "1. Ehepartner";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118610023> gndo:familialRelationship _:node1k904sdp7x15897972 .
+
+_:node1k904sdp7x15897972 gndo:forename "Mathilde";
+  gndo:prefix "von";
+  gndo:surname "Zemlinsky" .
+
+<https://d-nb.info/gnd/118610023> gndo:affiliation <https://d-nb.info/gnd/2092721-6>;
+  gndo:gender <https://d-nb.info/standards/vocab/gnd/gender#male>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#14.4p>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#13.4p>;
+  gndo:geographicAreaCode <https://d-nb.info/standards/vocab/gnd/geographic-area-code#XA-AT>,
+    <https://d-nb.info/standards/vocab/gnd/geographic-area-code#XA-DE>, <https://d-nb.info/standards/vocab/gnd/geographic-area-code#XD-US>;
+  gndo:publication "Mahler";
+  wdrs:describedby <https://d-nb.info/gnd/118610023/about> .
+
+<https://d-nb.info/gnd/118610023/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+<https://d-nb.info/gnd/118610023> gndo:placeOfBirth <https://d-nb.info/gnd/4066009-6>;
+  gndo:placeOfDeath <https://d-nb.info/gnd/4036361-2>;
+  gndo:placeOfExile <https://d-nb.info/gnd/4078704-7>;
+  owl:sameAs <https://www.filmportal.de/A10FED0C40044A4287CA0DF9EC971FF3>;
+  gndo:professionOrOccupation _:node1k904sdp7x15897973 .
+
+_:node1k904sdp7x15897973 a rdf:Seq;
+  rdf:_1 <https://d-nb.info/gnd/4032009-1>;
+  rdf:_2 <https://d-nb.info/gnd/4037215-7>;
+  rdf:_3 <https://d-nb.info/gnd/4012434-4>;
+  rdf:_4 <https://d-nb.info/gnd/4140880-9>;
+  rdf:_5 <https://d-nb.info/gnd/4033423-5> .
+
+<https://d-nb.info/gnd/118610023> gndo:dateOfBirth "1874-09-13"^^xsd:date;
+  gndo:dateOfDeath "1951-07-14"^^xsd:date .
+
+
+# GND Explorer: Vörösmarty, Mihály
+
+
+<https://d-nb.info/gnd/118805606> a gndo:DifferentiatedPerson;
+  wdrs:describedby <https://d-nb.info/gnd/118805606/about> .
+
+<https://d-nb.info/gnd/118805606/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2025-07-23T17:14:32.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/118805606> gndo:gndIdentifier "118805606";
+  foaf:page <https://de.wikipedia.org/wiki/Mih%C3%A1ly_V%C3%B6r%C3%B6smarty>;
+  owl:sameAs <https://dbpedia.org/resource/Mih%C3%A1ly_V%C3%B6r%C3%B6smarty>, <http://viaf.org/viaf/59090454>,
+    <https://isni.org/isni/0000000109052593>, <http://www.wikidata.org/entity/Q332484>,
+    <http://id.loc.gov/rwo/agents/n82081854>;
+  gndo:oldAuthorityNumber "(DE-588a)118805606", "(DE-588a)127389830", "(DE-588c)4117428-8";
+  gndo:variantNameForThePerson "Vörösmarti, Mihály";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15945824 .
+
+_:node1k904jurjx15945824 gndo:forename "Mihály";
+  gndo:surname "Vörösmarti" .
+
+<https://d-nb.info/gnd/118805606> gndo:variantNameForThePerson "Vörösmarti, Michael";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15945825 .
+
+_:node1k904jurjx15945825 gndo:forename "Michael";
+  gndo:surname "Vörösmarti" .
+
+<https://d-nb.info/gnd/118805606> gndo:variantNameForThePerson "Vörösmarty, Mihál";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15945826 .
+
+_:node1k904jurjx15945826 gndo:forename "Mihál";
+  gndo:surname "Vörösmarty" .
+
+<https://d-nb.info/gnd/118805606> gndo:variantNameForThePerson "Vörösmartus, Michael";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15945827 .
+
+_:node1k904jurjx15945827 gndo:forename "Michael";
+  gndo:surname "Vörösmartus" .
+
+<https://d-nb.info/gnd/118805606> gndo:variantNameForThePerson "Verešmarti, Michaj";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15945828 .
+
+_:node1k904jurjx15945828 gndo:forename "Michaj";
+  gndo:surname "Verešmarti" .
+
+<https://d-nb.info/gnd/118805606> gndo:variantNameForThePerson "Vörösmarty, Michaly";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15945829 .
+
+_:node1k904jurjx15945829 gndo:forename "Michaly";
+  gndo:surname "Vörösmarty" .
+
+<https://d-nb.info/gnd/118805606> gndo:variantNameForThePerson "Verëšmarti, Michaj";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15945830 .
+
+_:node1k904jurjx15945830 gndo:forename "Michaj";
+  gndo:surname "Verëšmarti" .
+
+<https://d-nb.info/gnd/118805606> gndo:variantNameForThePerson "Vörösmarty, Michael";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15945831 .
+
+_:node1k904jurjx15945831 gndo:forename "Michael";
+  gndo:surname "Vörösmarty" .
+
+<https://d-nb.info/gnd/118805606> gndo:variantNameForThePerson "Vörösmarty, M.";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15945832 .
+
+_:node1k904jurjx15945832 gndo:forename "M.";
+  gndo:surname "Vörösmarty" .
+
+<https://d-nb.info/gnd/118805606> gndo:preferredNameForThePerson "Vörösmarty, Mihály";
+  gndo:preferredNameEntityForThePerson _:node1k904jurjx15945833 .
+
+_:node1k904jurjx15945833 gndo:forename "Mihály";
+  gndo:surname "Vörösmarty" .
+
+<https://d-nb.info/gnd/118805606> gndo:familialRelationship <https://d-nb.info/gnd/1134913222>;
+  agrelon:hasChild <https://d-nb.info/gnd/1134913222>;
+  gndo:hasRelation _:node1k904jurjx15945834 .
+
+_:node1k904jurjx15945834 agrelon:hasChild <https://d-nb.info/gnd/1134913222>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118805606> gndo:gender <https://d-nb.info/standards/vocab/gnd/gender#male>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#12.2p>;
+  gndo:geographicAreaCode <https://d-nb.info/standards/vocab/gnd/geographic-area-code#XA-HU>;
+  gndo:publication "Vörösmarty, Mihály: A két szomszédvár", "Vörösmarty, Mihály: Összes költői Művei",
+    "Vörösmarty, Mihály: Csongor és Tünde", "Vörösmarty, Mihály: Gedichte";
+  wdrs:describedby <https://d-nb.info/gnd/118805606/about> .
+
+<https://d-nb.info/gnd/118805606/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+<https://d-nb.info/gnd/118805606> gndo:biographicalOrHistoricalInformation "Ungar. Dichter"@de,
+    "Dichter, Ungarn"@de;
+  gndo:placeOfBirth <https://d-nb.info/gnd/7654602-0>;
+  gndo:placeOfBirthAsLiteral "Nyékpuszta";
+  gndo:placeOfDeath <https://d-nb.info/gnd/4137172-0>;
+  gndo:professionOrOccupation _:node1k904jurjx15945835 .
+
+_:node1k904jurjx15945835 a rdf:Seq;
+  rdf:_1 <https://d-nb.info/gnd/4053309-8>;
+  rdf:_2 <https://d-nb.info/gnd/4061414-1>;
+  rdf:_3 <https://d-nb.info/gnd/4000135-0>;
+  rdf:_4 <https://d-nb.info/gnd/4177294-5>;
+  rdf:_5 <https://d-nb.info/gnd/4224183-2> .
+
+<https://d-nb.info/gnd/118805606> gndo:dateOfBirth "1800-12-01"^^xsd:date;
+  gndo:dateOfDeath "1855-11-19"^^xsd:date .
+
+
+# GND Explorer: Kölcsey, Ferenc 
+
+
+<https://d-nb.info/gnd/119438399> a gndo:DifferentiatedPerson;
+  owl:sameAs <https://isni.org/isni/0000000108957251>;
+  wdrs:describedby <https://d-nb.info/gnd/119438399/about> .
+
+<https://d-nb.info/gnd/119438399/about> dcterms:created "1997-03-24"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2026-08-10T10:03:49.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/119438399> gndo:gndIdentifier "119438399";
+  foaf:page <https://de.wikipedia.org/wiki/Ferenc_K%C3%B6lcsey>;
+  owl:sameAs <https://dbpedia.org/resource/Ferenc_K%C3%B6lcsey>, <http://viaf.org/viaf/46793974>,
+    <https://isni.org/isni/0000000108957251>, <http://www.wikidata.org/entity/Q440057>,
+    <http://id.loc.gov/rwo/agents/n83232475>;
+  gndo:oldAuthorityNumber "(DE-588a)119438399", "(DE-588c)4448079-9";
+  gndo:variantNameForThePerson "Kölcsey, Ferencz";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16064144 .
+
+_:node1k904sdp7x16064144 gndo:forename "Ferencz";
+  gndo:surname "Kölcsey" .
+
+<https://d-nb.info/gnd/119438399> gndo:variantNameForThePerson "Кельчеї, Ференц"@uk;
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16064145 .
+
+_:node1k904sdp7x16064145 gndo:forename "Ференц";
+  gndo:surname "Кельчеї" .
+
+<https://d-nb.info/gnd/119438399> gndo:variantNameForThePerson "Келчеи, Ференц"@mak;
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16064146 .
+
+_:node1k904sdp7x16064146 gndo:forename "Ференц";
+  gndo:surname "Келчеи" .
+
+<https://d-nb.info/gnd/119438399> gndo:variantNameForThePerson "Кёльчеи, Ференц"@ru;
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16064147 .
+
+_:node1k904sdp7x16064147 gndo:forename "Ференц";
+  gndo:surname "Кёльчеи" .
+
+<https://d-nb.info/gnd/119438399> gndo:variantNameForThePerson "فيرينك كولسى"@ar;
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16064148 .
+
+_:node1k904sdp7x16064148 gndo:personalName "فيرينك كولسى" .
+
+<https://d-nb.info/gnd/119438399> gndo:variantNameForThePerson "克尔切伊·费伦茨"@zh-Hans;
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16064149 .
+
+_:node1k904sdp7x16064149 gndo:personalName "克尔切伊·费伦茨" .
+
+<https://d-nb.info/gnd/119438399> gndo:variantNameForThePerson "פרנץ קלצ'יי"@und-Hebr;
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16064150 .
+
+_:node1k904sdp7x16064150 gndo:personalName "פרנץ קלצ'יי" .
+
+<https://d-nb.info/gnd/119438399> gndo:variantNameForThePerson "ケルセイ・フェレンツ"@ja;
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16064151 .
+
+_:node1k904sdp7x16064151 gndo:personalName "ケルセイ・フェレンツ" .
+
+<https://d-nb.info/gnd/119438399> gndo:variantNameForThePerson "쾰체이 페렌츠"@ko;
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16064152 .
+
+_:node1k904sdp7x16064152 gndo:personalName "쾰체이 페렌츠" .
+
+<https://d-nb.info/gnd/119438399> gndo:preferredNameForThePerson "Kölcsey, Ferenc";
+  gndo:preferredNameEntityForThePerson _:node1k904sdp7x16064153 .
+
+_:node1k904sdp7x16064153 gndo:forename "Ferenc";
+  gndo:surname "Kölcsey" .
+
+<https://d-nb.info/gnd/119438399> gndo:gender <https://d-nb.info/standards/vocab/gnd/gender#male>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#12.2p>;
+  gndo:geographicAreaCode <https://d-nb.info/standards/vocab/gnd/geographic-area-code#XA-HU>;
+  gndo:publication "Kölcsey Ferenc levelezése. - 1990", "A magyar nép zivataros századaiból",
+    "Aus den stürmischen Jahrhunderten des ungarischen Volks";
+  wdrs:describedby <https://d-nb.info/gnd/119438399/about> .
+
+<https://d-nb.info/gnd/119438399/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-7>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-601> .
+
+<https://d-nb.info/gnd/119438399> gndo:biographicalOrHistoricalInformation "Ungar. Dichter"@de,
+    "Schriftsteller"@de;
+  gndo:placeOfBirthAsLiteral "Sződemeter";
+  gndo:placeOfDeathAsLiteral "Cseke";
+  gndo:professionOrOccupation _:node1k904sdp7x16064154 .
+
+_:node1k904sdp7x16064154 a rdf:Seq;
+  rdf:_1 <https://d-nb.info/gnd/4053309-8>;
+  rdf:_2 <https://d-nb.info/gnd/4000135-0>;
+  rdf:_3 <https://d-nb.info/gnd/4042660-9> .
+
+<https://d-nb.info/gnd/119438399> gndo:dateOfBirth "1790-08-08"^^xsd:date;
+  gndo:dateOfDeath "1838-08-24"^^xsd:date .
+
+
+# GND Explorer: Geissler, Carl
+
+
+<https://d-nb.info/gnd/100483542> a gndo:DifferentiatedPerson;
+  wdrs:describedby <https://d-nb.info/gnd/100483542/about> .
+
+<https://d-nb.info/gnd/100483542/about> dcterms:created "1990-06-15"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2026-04-24T13:10:37.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/100483542> gndo:gndIdentifier "100483542";
+  foaf:page <https://de.wikipedia.org/wiki/Carl_Gei%C3%9Fler_%28Musiker%29>;
+  owl:sameAs <http://viaf.org/viaf/22485615>, <https://isni.org/isni/0000000078530977>,
+    <http://www.wikidata.org/entity/Q84562737>, <http://id.loc.gov/rwo/agents/no92014393>;
+  gndo:oldAuthorityNumber "(DE-588a)100483542";
+  gndo:variantNameForThePerson "Geißler, Carl Heinrich August";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16110475 .
+
+_:node1k904sdp7x16110475 gndo:forename "Carl Heinrich August";
+  gndo:surname "Geißler" .
+
+<https://d-nb.info/gnd/100483542> gndo:variantNameForThePerson "Geissler, Carl Heinrich August";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16110476 .
+
+_:node1k904sdp7x16110476 gndo:forename "Carl Heinrich August";
+  gndo:surname "Geissler" .
+
+<https://d-nb.info/gnd/100483542> gndo:variantNameForThePerson "Geissler, Charles";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16110477 .
+
+_:node1k904sdp7x16110477 gndo:forename "Charles";
+  gndo:surname "Geissler" .
+
+<https://d-nb.info/gnd/100483542> gndo:variantNameForThePerson "Geissler, Karl";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16110478 .
+
+_:node1k904sdp7x16110478 gndo:forename "Karl";
+  gndo:surname "Geissler" .
+
+<https://d-nb.info/gnd/100483542> gndo:variantNameForThePerson "Geissler, J. K.";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16110479 .
+
+_:node1k904sdp7x16110479 gndo:forename "J. K.";
+  gndo:surname "Geissler" .
+
+<https://d-nb.info/gnd/100483542> gndo:variantNameForThePerson "Geissler, J. K. H.";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16110480 .
+
+_:node1k904sdp7x16110480 gndo:forename "J. K. H.";
+  gndo:surname "Geissler" .
+
+<https://d-nb.info/gnd/100483542> gndo:variantNameForThePerson "Geisler, Carl";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16110481 .
+
+_:node1k904sdp7x16110481 gndo:forename "Carl";
+  gndo:surname "Geisler" .
+
+<https://d-nb.info/gnd/100483542> gndo:variantNameForThePerson "Geisler, Karl";
+  gndo:variantNameEntityForThePerson _:node1k904sdp7x16110482 .
+
+_:node1k904sdp7x16110482 gndo:forename "Karl";
+  gndo:surname "Geisler" .
+
+<https://d-nb.info/gnd/100483542> gndo:preferredNameForThePerson "Geissler, Carl";
+  gndo:preferredNameEntityForThePerson _:node1k904sdp7x16110483 .
+
+_:node1k904sdp7x16110483 gndo:forename "Carl";
+  gndo:surname "Geissler" .
+
+<https://d-nb.info/gnd/100483542> gndo:gender <https://d-nb.info/standards/vocab/gnd/gender#male>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#14.4p>;
+  gndo:geographicAreaCode <https://d-nb.info/standards/vocab/gnd/geographic-area-code#XA-DE>;
+  gndo:publication "Choral-Melodien zu den Kirchengesängen ...", "Allgemeines und vollständiges Choral-Buch in 340 Melodien ...",
+    "Die Orgel-Componisten des neunzehnten Jahrhunderts [posthum erschienen]";
+  wdrs:describedby <https://d-nb.info/gnd/100483542/about> .
+
+<https://d-nb.info/gnd/100483542/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-12>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-12> .
+
+<https://d-nb.info/gnd/100483542> gndo:biographicalOrHistoricalInformation "Kantor und Komponist in Zschopau; Konrektor der Knabenschule und Kantor in Eilenburg. - Nicht zu verwechseln mit dem Leipziger Organisten Carl Friedrich August Geissler (26.04.1804-13.04.1869). Vgl. hierzu die akribische Untersuchung \"Zweimal Carl Geissler?\" von Walter Hilbrands (2021, s.o.)."@de;
+  gndo:placeOfBirth <https://d-nb.info/gnd/4683805-3>;
+  gndo:placeOfActivity <https://d-nb.info/gnd/4235486-9>, <https://d-nb.info/gnd/4109065-2>;
+  gndo:placeOfDeath <https://d-nb.info/gnd/4014511-6>;
+  gndo:professionOrOccupation _:node1k904sdp7x16110484 .
+
+_:node1k904sdp7x16110484 a rdf:Seq;
+  rdf:_1 <https://d-nb.info/gnd/4172793-9>;
+  rdf:_2 <https://d-nb.info/gnd/4163221-7>;
+  rdf:_3 <https://d-nb.info/gnd/4032009-1>;
+  rdf:_4 <https://d-nb.info/gnd/4159575-0> .
+
+<https://d-nb.info/gnd/100483542> gndo:dateOfBirth "1802-04-28"^^xsd:date;
+  gndo:dateOfDeath "1868-08-23"^^xsd:date .
+
+
+# GND Explorer: Liszt, Franz
+
+
+<https://d-nb.info/gnd/118573527> a gndo:DifferentiatedPerson;
+  wdrs:describedby <https://d-nb.info/gnd/118573527/about> .
+
+<https://d-nb.info/gnd/118573527/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2026-11-25T14:42:23.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/118573527> gndo:gndIdentifier "118573527";
+  foaf:page <https://de.wikipedia.org/wiki/Franz_Liszt>;
+  owl:sameAs <https://dbpedia.org/resource/Franz_Liszt>, <http://viaf.org/viaf/64199483>,
+    <https://isni.org/isni/000000012280979X>, <http://www.wikidata.org/entity/Q41309>,
+    <http://id.loc.gov/rwo/agents/n79079048>;
+  gndo:oldAuthorityNumber "(DE-588)187138869";
+  owl:sameAs <https://d-nb.info/gnd/187138869>;
+  dnbt:deprecatedUri "https://d-nb.info/gnd/187138869";
+  gndo:oldAuthorityNumber "(DE-588a)187138869", "(DE-588a)118573527", "(DE-588a)141582596",
+    "(DE-588a)131025597", "(DE-588a)12694850X", "(DE-588a)134446283", "(DE-101c)310136288",
+    "(DE-588c)4035932-3";
+  gndo:relatedWork <https://d-nb.info/gnd/1201743656>;
+  gndo:variantNameForThePerson "Liszt, Ferencz";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922326 .
+
+_:node1k904jurjx15922326 gndo:forename "Ferencz";
+  gndo:surname "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Liszt, Ferenc";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922327 .
+
+_:node1k904jurjx15922327 gndo:forename "Ferenc";
+  gndo:surname "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Liszt, Francesco";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922328 .
+
+_:node1k904jurjx15922328 gndo:forename "Francesco";
+  gndo:surname "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Liszt, Francisco";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922329 .
+
+_:node1k904jurjx15922329 gndo:forename "Francisco";
+  gndo:surname "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Liszt, Franciscus";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922330 .
+
+_:node1k904jurjx15922330 gndo:forename "Franciscus";
+  gndo:surname "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Liszt, Franciszek";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922331 .
+
+_:node1k904jurjx15922331 gndo:forename "Franciszek";
+  gndo:surname "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Liszt, François";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922332 .
+
+_:node1k904jurjx15922332 gndo:forename "François";
+  gndo:surname "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Liszt, Franz von";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922333 .
+
+_:node1k904jurjx15922333 gndo:forename "Franz";
+  gndo:prefix "von";
+  gndo:surname "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Liszt, F.";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922334 .
+
+_:node1k904jurjx15922334 gndo:forename "F.";
+  gndo:surname "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Liszt";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922335 .
+
+_:node1k904jurjx15922335 gndo:personalName "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Liszt-Brugnoli";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922336 .
+
+_:node1k904jurjx15922336 gndo:personalName "Liszt-Brugnoli" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "List, Ferenc";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922337 .
+
+_:node1k904jurjx15922337 gndo:forename "Ferenc";
+  gndo:surname "List" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "List, Ferents";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922338 .
+
+_:node1k904jurjx15922338 gndo:forename "Ferents";
+  gndo:surname "List" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "List, Frants";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922339 .
+
+_:node1k904jurjx15922339 gndo:forename "Frants";
+  gndo:surname "List" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "List, Franz";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922340 .
+
+_:node1k904jurjx15922340 gndo:forename "Franz";
+  gndo:surname "List" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "List, F.";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922341 .
+
+_:node1k904jurjx15922341 gndo:forename "F.";
+  gndo:surname "List" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Listz";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922342 .
+
+_:node1k904jurjx15922342 gndo:personalName "Listz" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Lißt, Franz";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922343 .
+
+_:node1k904jurjx15922343 gndo:forename "Franz";
+  gndo:surname "Lißt" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Lißzt, Franz";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922344 .
+
+_:node1k904jurjx15922344 gndo:forename "Franz";
+  gndo:surname "Lißzt" .
+
+<https://d-nb.info/gnd/118573527> gndo:variantNameForThePerson "Liszt, Ferenc";
+  gndo:variantNameEntityForThePerson _:node1k904jurjx15922345 .
+
+_:node1k904jurjx15922345 gndo:forename "Ferenc";
+  gndo:surname "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:realNameOfThePerson _:node1k904jurjx15922346 .
+
+_:node1k904jurjx15922346 gndo:forename "Ferenc";
+  gndo:surname "Liszt";
+  a gndo:RealNameOfThePerson .
+
+<https://d-nb.info/gnd/118573527> gndo:preferredNameForThePerson "Liszt, Franz";
+  gndo:preferredNameEntityForThePerson _:node1k904jurjx15922347 .
+
+_:node1k904jurjx15922347 gndo:forename "Franz";
+  gndo:surname "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:familialRelationship <https://d-nb.info/gnd/118644033>;
+  gndo:hasRelation _:node1k904jurjx15922348 .
+
+_:node1k904jurjx15922348 gndo:familialRelationship <https://d-nb.info/gnd/118644033>;
+  gndo:functionOrRoleAsLiteral "Geliebte und Mutter der drei gemeinsamen Kinder";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:acquaintanceshipOrFriendship <https://d-nb.info/gnd/118695762>;
+  gndo:hasRelation _:node1k904jurjx15922349 .
+
+_:node1k904jurjx15922349 gndo:acquaintanceshipOrFriendship <https://d-nb.info/gnd/118695762>;
+  gndo:functionOrRoleAsLiteral "Schüler";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:acquaintanceshipOrFriendship <https://d-nb.info/gnd/116794526>;
+  agrelon:hasFriend <https://d-nb.info/gnd/116794526>;
+  gndo:hasRelation _:node1k904jurjx15922350 .
+
+_:node1k904jurjx15922350 agrelon:hasFriend <https://d-nb.info/gnd/116794526>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:familialRelationship <https://d-nb.info/gnd/130228494>;
+  gndo:hasRelation _:node1k904jurjx15922351 .
+
+_:node1k904jurjx15922351 gndo:familialRelationship <https://d-nb.info/gnd/130228494>;
+  gndo:functionOrRoleAsLiteral "Cousin";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:familialRelationship <https://d-nb.info/gnd/118573519>;
+  gndo:hasRelation _:node1k904jurjx15922352 .
+
+_:node1k904jurjx15922352 gndo:familialRelationship <https://d-nb.info/gnd/118573519>;
+  gndo:functionOrRoleAsLiteral "Cousin";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:acquaintanceshipOrFriendship <https://d-nb.info/gnd/141844132>;
+  gndo:hasRelation _:node1k904jurjx15922353 .
+
+_:node1k904jurjx15922353 gndo:acquaintanceshipOrFriendship <https://d-nb.info/gnd/141844132>;
+  gndo:functionOrRoleAsLiteral "Klavierschüler";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:professionalRelationship <https://d-nb.info/gnd/117731307>;
+  gndo:hasRelation _:node1k904jurjx15922354 .
+
+_:node1k904jurjx15922354 gndo:professionalRelationship <https://d-nb.info/gnd/117731307>;
+  gndo:functionOrRoleAsLiteral "Klavierschüler";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:professionalRelationship <https://d-nb.info/gnd/116762705>;
+  gndo:hasRelation _:node1k904jurjx15922355 .
+
+_:node1k904jurjx15922355 gndo:professionalRelationship <https://d-nb.info/gnd/116762705>;
+  gndo:functionOrRoleAsLiteral "Klavierschüler";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:professionalRelationship <https://d-nb.info/gnd/118664638>;
+  gndo:hasRelation _:node1k904jurjx15922356 .
+
+_:node1k904jurjx15922356 gndo:professionalRelationship <https://d-nb.info/gnd/118664638>;
+  gndo:functionOrRoleAsLiteral "Klavierschüler";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:professionalRelationship <https://d-nb.info/gnd/118804375>;
+  gndo:hasRelation _:node1k904jurjx15922357 .
+
+_:node1k904jurjx15922357 gndo:professionalRelationship <https://d-nb.info/gnd/118804375>;
+  gndo:functionOrRoleAsLiteral "Klavierschülerin";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:professionalRelationship <https://d-nb.info/gnd/117384933>;
+  gndo:hasRelation _:node1k904jurjx15922358 .
+
+_:node1k904jurjx15922358 gndo:professionalRelationship <https://d-nb.info/gnd/117384933>;
+  gndo:functionOrRoleAsLiteral "Klavierschülerin";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:professionalRelationship <https://d-nb.info/gnd/117158072X>;
+  gndo:hasRelation _:node1k904jurjx15922359 .
+
+_:node1k904jurjx15922359 gndo:professionalRelationship <https://d-nb.info/gnd/117158072X>;
+  gndo:functionOrRoleAsLiteral "Klavierschülerin";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:familialRelationship <https://d-nb.info/gnd/117223794>;
+  gndo:hasRelation _:node1k904jurjx15922360 .
+
+_:node1k904jurjx15922360 gndo:familialRelationship <https://d-nb.info/gnd/117223794>;
+  gndo:functionOrRoleAsLiteral "Klavierschüler";
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:acquaintanceshipOrFriendship <https://d-nb.info/gnd/116935243>;
+  agrelon:hasFriend <https://d-nb.info/gnd/116935243>;
+  gndo:hasRelation _:node1k904jurjx15922361 .
+
+_:node1k904jurjx15922361 agrelon:hasFriend <https://d-nb.info/gnd/116935243>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:acquaintanceshipOrFriendship <https://d-nb.info/gnd/1276219458>;
+  gndo:hasRelation _:node1k904jurjx15922362 .
+
+_:node1k904jurjx15922362 gndo:acquaintanceshipOrFriendship <https://d-nb.info/gnd/1276219458> .
+
+<https://d-nb.info/gnd/118573527> gndo:professionalRelationship <https://d-nb.info/gnd/1012784746>;
+  gndo:hasRelation _:node1k904jurjx15922363 .
+
+_:node1k904jurjx15922363 gndo:professionalRelationship <https://d-nb.info/gnd/1012784746> .
+
+<https://d-nb.info/gnd/118573527> gndo:familialRelationship <https://d-nb.info/gnd/138197946>;
+  agrelon:hasParent <https://d-nb.info/gnd/138197946>;
+  gndo:hasRelation _:node1k904jurjx15922364 .
+
+_:node1k904jurjx15922364 agrelon:hasParent <https://d-nb.info/gnd/138197946>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:familialRelationship <https://d-nb.info/gnd/118628232>;
+  agrelon:hasChild <https://d-nb.info/gnd/118628232>;
+  gndo:hasRelation _:node1k904jurjx15922365 .
+
+_:node1k904jurjx15922365 agrelon:hasChild <https://d-nb.info/gnd/118628232>;
+  a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:hasRelation _:node1k904jurjx15922366 .
+
+_:node1k904jurjx15922366 a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:familialRelationship _:node1k904jurjx15922367 .
+
+_:node1k904jurjx15922367 gndo:forename "Maria Anna";
+  gndo:surname "Lager" .
+
+<https://d-nb.info/gnd/118573527> gndo:hasRelation _:node1k904jurjx15922368 .
+
+_:node1k904jurjx15922368 a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:familialRelationship _:node1k904jurjx15922369 .
+
+_:node1k904jurjx15922369 gndo:forename "Daniel Heinrich";
+  gndo:surname "Liszt" .
+
+<https://d-nb.info/gnd/118573527> gndo:hasRelation _:node1k904jurjx15922370 .
+
+_:node1k904jurjx15922370 a gndo:Relationship .
+
+<https://d-nb.info/gnd/118573527> gndo:familialRelationship _:node1k904jurjx15922371 .
+
+_:node1k904jurjx15922371 gndo:forename "Blandine";
+  gndo:surname "Oliver" .
+
+<https://d-nb.info/gnd/118573527> gndo:gender <https://d-nb.info/standards/vocab/gnd/gender#male>;
+  gndo:playedInstrument <https://d-nb.info/gnd/4030982-4>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#14.4p>;
+  gndo:geographicAreaCode <https://d-nb.info/standards/vocab/gnd/geographic-area-code#XA-HU>,
+    <https://d-nb.info/standards/vocab/gnd/geographic-area-code#XA-AT>, <https://d-nb.info/standards/vocab/gnd/geographic-area-code#XA-DE>;
+  wdrs:describedby <https://d-nb.info/gnd/118573527/about> .
+
+<https://d-nb.info/gnd/118573527/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+<https://d-nb.info/gnd/118573527> gndo:homepage <https://www.pacelli-edition.de/kurzbiografie.html?idno=4862>;
+  gndo:periodOfActivity "1841-1881";
+  gndo:placeOfBirth <https://d-nb.info/gnd/4104840-4>;
+  gndo:placeOfDeath <https://d-nb.info/gnd/4005056-7>;
+  owl:sameAs <https://www.filmportal.de/6F2726725A7943CC9EEB3D9AE3722D83>;
+  gndo:professionOrOccupation _:node1k904jurjx15922372 .
+
+_:node1k904jurjx15922372 a rdf:Seq;
+  rdf:_1 <https://d-nb.info/gnd/4032009-1>;
+  rdf:_2 <https://d-nb.info/gnd/4131406-2>;
+  rdf:_3 <https://d-nb.info/gnd/4012434-4>;
+  rdf:_4 <https://d-nb.info/gnd/4040841-3> .
+
+<https://d-nb.info/gnd/118573527> gndo:dateOfBirth "1811-10-22"^^xsd:date;
+  gndo:dateOfDeath "1886-07-31"^^xsd:date .

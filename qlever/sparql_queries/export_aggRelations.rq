@@ -1,7 +1,14 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
 
 CONSTRUCT { ?s ?p ?o }
 WHERE {
-  VALUES ?p { sonar:occupationLabels sonar:lifeDates }
-  ?s ?p ?o
+  {
+    VALUES ?p { sonar:occupationLabels sonar:lifeDates }
+    ?s ?p ?o
+  } UNION {
+    ?s a sonar:Agent .
+    BIND(rdf:type AS ?p)
+    BIND(sonar:Agent AS ?o)
+  }
 }

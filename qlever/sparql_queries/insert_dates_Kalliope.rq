@@ -32,8 +32,10 @@ INSERT {
              "^\\s+|\\s+$", "") AS ?tok)
 
       # --- Keep only valid date formats ---
-      FILTER(REGEX(?tok, "^(?!0000)\\d{4}(-(0\\d|1[0-2])(-([0-2]\\d|3[01]))?)?$") # YYYY, YYYY-MM or YYYY-MM-DD with MM <= 12 and DD <= 31
-          || REGEX(?tok, "^(?!0000)\\d{4}((0\\d|1[0-2])([0-2]\\d|3[01])?)?$")) # YYYY, YYYYMM or YYYYMMDD with MM <= 12 and DD <= 31
+      # QLever restrictions for REGEX: no lookaheads like (?!0000) (RE2 engine) and no escapes like \d (use [0-9]).
+      FILTER(!STRSTARTS(?tok, "0000")) # year 0000 is invalid
+      FILTER(REGEX(?tok, "^[0-9]{4}(-(0[0-9]|1[0-2])(-([0-2][0-9]|3[01]))?)?$") # YYYY, YYYY-MM or YYYY-MM-DD with MM <= 12 and DD <= 31
+          || REGEX(?tok, "^[0-9]{4}((0[0-9]|1[0-2])([0-2][0-9]|3[01])?)?$")) # YYYY, YYYYMM or YYYYMMDD with MM <= 12 and DD <= 31
       
       # --- Normalize to YYYYMMDD and extract year ---
       BIND(SUBSTR(CONCAT(REPLACE(?tok, "-", ""), "0000"), 1, 8) AS ?c) # Attach trailing 0000, shorten to 8 characters

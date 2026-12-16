@@ -20,7 +20,8 @@ sed -E 's#^(<[^>]*> <https://data\.sbb\.spk-berlin\.de/sonar/id/dateYear(Begin|E
 rm relations.nq
 mv relations_fix.nq relations.nq
 
-mkdir -p ../input_data/export_data
-mv relations.nq aggRel.ttl ../input_data/export_data/
+EXPORT_DIR="${EXPORT_DIR:-../input_data/export_data}"
+mkdir -p "$EXPORT_DIR"
+mv relations.nq aggRel.ttl "$EXPORT_DIR"/
 
-echo "Moved exported data to marketplace-backend/input data/export_data/"
+echo "Moved exported data to ${EXPORT_DIR}"

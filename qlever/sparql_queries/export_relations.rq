@@ -1,8 +1,15 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
 
 SELECT ?s ?p ?o ?g WHERE {
-  GRAPH ?g { ?s ?p ?o }
-  VALUES ?p {
-    sonar:hasCorrespondent sonar:dateYear sonar:dateYearBegin sonar:dateYearEnd sonar:simpleDate sonar:referenceSource sonar:hasCoAuthor sonar:hasCoEditor
+  {
+    GRAPH ?g { ?s ?p ?o }
+    VALUES ?p {
+      sonar:hasCorrespondent sonar:dateYear sonar:dateYearBegin sonar:dateYearEnd sonar:simpleDate sonar:referenceSource sonar:hasCoAuthor sonar:hasCoEditor
+    }
+  } UNION {
+    GRAPH ?g { ?s a sonar:RelationEvidence }
+    BIND(rdf:type AS ?p)
+    BIND(sonar:RelationEvidence AS ?o)
   }
 }

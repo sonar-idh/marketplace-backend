@@ -1,0 +1,35 @@
+# Test copy of qlever/full_index/Qleverfile.
+# Differs only in input files (test_data/, export_data/ written by the test), port, access token and memory.
+# Has to be kept in sync with the real Qleverfile.
+
+[data]
+NAME              = sonar-test
+DESCRIPTION       = SoNAR test data (GND, K10plus, KPE)
+
+[index]
+INPUT_FILES       = ../test_data/gnd-person.ttl ../test_data/gnd-sachbegriff.ttl ../test_data/k10plus.ttl ../test_data/kalliope.ttl ../export_data/* ../../../input_data/ontology.ttl
+MULTI_INPUT_JSON  = [{ "cmd": "cat ../test_data/gnd-person.ttl", "format": "ttl", "parallel": "false" },
+                    { "cmd": "cat ../test_data/gnd-sachbegriff.ttl", "format": "ttl", "parallel": "false" },
+                    { "cmd": "cat ../test_data/k10plus.ttl", "format": "ttl", "parallel": "false" },
+                    { "cmd": "cat ../test_data/kalliope.ttl", "format": "ttl", "parallel": "false" },
+                    { "cmd": "cat ../export_data/relations.nq", "format": "nq" },
+                    { "cmd": "cat ../export_data/aggRel.ttl", "format": "ttl" },
+                    { "cmd": "cat ../../../input_data/ontology.ttl", "format": "ttl" }]
+SETTINGS_JSON     = { "ascii-prefixes-only": false, "num-triples-per-batch": 1000000 }
+STXXL_MEMORY      = 1G
+TEXT_INDEX        = from_literals
+
+[server]
+PORT               = 7029
+ACCESS_TOKEN       = test-token
+MEMORY_FOR_QUERIES = 1G
+CACHE_MAX_SIZE     = 200M
+TIMEOUT            = 30s
+USE_TEXT_INDEX     = yes
+PERSIST_UPDATES    = true
+
+[runtime]
+SYSTEM = native
+
+[ui]
+UI_CONFIG = sonar

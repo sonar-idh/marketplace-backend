@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from rdflib import Dataset
 
-QUERIES = Path(__file__).parent.parent / "sparql_queries"
+QUERIES = Path(__file__).parent.parent.parent / "sparql_queries"
 
 
 @pytest.fixture

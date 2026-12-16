@@ -1,0 +1,19 @@
+@prefix rico: <https://www.ica.org/standards/RiC/ontology#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xs:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix sonar: <https://data.sbb.spk-berlin.de/sonar/id/> .
+@prefix gnd: <https://d-nb.info/gnd/> .
+@prefix isil: <https://isil.staatsbibliothek-berlin.de/isil/> .
+@prefix kpe: <https://kalliope-verbund.info/> .
+@prefix iso639: <http://id.loc.gov/vocabulary/iso639-3/> .
+
+kpe:DE-611-HS-3696127 a rico:Record ;
+    rico:title "Brief von Arnold Schönberg an Alban Berg, 02.01.1934" ;
+    rico:hasOrHadLanguage iso639:ger ;
+    rico:hasDocumentaryFormType gnd:4008240-4 ;
+    rico:date "19340102" ;
+    rico:hasAuthor gnd:118610023 ;
+    rico:hasAddressee gnd:118509322 ;
+    rico:isOrWasIncludedIn kpe:DE-611-BF-5364 .
+

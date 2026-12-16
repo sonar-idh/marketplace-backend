@@ -1,0 +1,540 @@
+@prefix schema: <http://schema.org/> .
+@prefix gndo: <https://d-nb.info/standards/elementset/gnd#> .
+@prefix lib: <http://purl.org/library/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix editeur: <https://ns.editeur.org/thema/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix umbel: <http://umbel.org/umbel#> .
+@prefix naf: <https://id.loc.gov/authorities/names/> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix rdau: <http://rdaregistry.info/Elements/u/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix thesoz: <http://lod.gesis.org/thesoz/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix isbd: <http://iflastandards.info/ns/isbd/elements/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix mesh: <http://id.nlm.nih.gov/mesh/vocab#> .
+@prefix ram: <https://data.bnf.fr/ark:/12148/> .
+@prefix mo: <http://purl.org/ontology/mo/> .
+@prefix marcRole: <http://id.loc.gov/vocabulary/relators/> .
+@prefix agrelon: <https://d-nb.info/standards/elementset/agrelon#> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
+@prefix nsogg: <https://purl.org/bncf/tid/> .
+@prefix dnbt: <https://d-nb.info/standards/elementset/dnb#> .
+@prefix dbp: <http://dbpedia.org/property/> .
+@prefix embne: <https://datos.bne.es/resource/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dnb_intern: <http://dnb.de/> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix v: <http://www.w3.org/2006/vcard/ns#> .
+@prefix cidoc: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dcatde: <http://dcat-ap.de/def/dcatde/> .
+@prefix ebu: <http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#> .
+@prefix wdrs: <http://www.w3.org/2007/05/powder-s#> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix gbv: <http://purl.org/ontology/gbv/> .
+@prefix agrovoc: <https://aims.fao.org/aos/agrovoc/> .
+@prefix lcsh: <https://id.loc.gov/authorities/subjects/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+
+# GND Explorer: Komponist
+
+
+<https://d-nb.info/gnd/4032009-1> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4032009-1/about> .
+
+<https://d-nb.info/gnd/4032009-1/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2026-11-26T18:06:07.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4032009-1> skos:broadMatch <http://zbw.eu/stw/descriptor/13355-5>;
+  gndo:gndIdentifier "4032009-1";
+  owl:sameAs <http://www.wikidata.org/entity/Q36834>;
+  gndo:oldAuthorityNumber "(DE-588)1021933724";
+  owl:sameAs <https://d-nb.info/gnd/1021933724>;
+  dnbt:deprecatedUri "https://d-nb.info/gnd/1021933724";
+  gndo:oldAuthorityNumber "(DE-588c)4032009-1";
+  gndo:relatedDdcWithDegreeOfDeterminacy3 <http://dewey.info/class/780.92/>;
+  gndo:preferredNameForTheSubjectHeading "Komponist";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85029386>, ram:cb11931721m,
+    <http://purl.org/bncf/tid/72>, embne:XX5304215;
+  skos:exactMatch <https://data.gesis.org/thesoz/concept_10049435>;
+  gndo:broaderTermGeneric <https://d-nb.info/gnd/4040841-3>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4032010-8>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#14.1>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4032009-1/about> .
+
+<https://d-nb.info/gnd/4032009-1/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+<https://d-nb.info/gnd/4032009-1> gndo:usingInstructions "Mit einzelnen Richtungen u. Gattungen werden keine Komposita gebildet."@de .
+
+
+# GND Explorer: Maler
+
+
+<https://d-nb.info/gnd/4037215-7> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4037215-7/about> .
+
+<https://d-nb.info/gnd/4037215-7/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2026-05-08T18:51:59.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4037215-7> skos:broadMatch <http://zbw.eu/stw/descriptor/13355-5>;
+  gndo:gndIdentifier "4037215-7";
+  owl:sameAs <http://www.wikidata.org/entity/Q1028181>;
+  gndo:oldAuthorityNumber "(DE-588c)4037215-7";
+  gndo:relatedDdcWithDegreeOfDeterminacy3 <http://dewey.info/class/759/>;
+  gndo:variantNameForTheSubjectHeading "Kunstmaler";
+  gndo:preferredNameForTheSubjectHeading "Maler";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85096653>, ram:cb11933053s,
+    <http://purl.org/bncf/tid/3783>;
+  skos:exactMatch <https://data.gesis.org/thesoz/concept_10050159>;
+  gndo:broaderTermGeneric <https://d-nb.info/gnd/4033423-5>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4037223-6>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#13.3>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4037215-7/about> .
+
+<https://d-nb.info/gnd/4037215-7/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+<https://d-nb.info/gnd/4037215-7> gndo:usingInstructions "Für den Lehrberuf verwende Maler und Lackierer"@de .
+
+
+# GND Explorer: Dirigent
+
+
+<https://d-nb.info/gnd/4012434-4> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4012434-4/about> .
+
+<https://d-nb.info/gnd/4012434-4/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2024-03-15T16:37:42.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4012434-4> gndo:gndIdentifier "4012434-4";
+  owl:sameAs <http://www.wikidata.org/entity/Q158852>;
+  gndo:oldAuthorityNumber "(DE-588c)4012434-4";
+  gndo:relatedDdcWithDegreeOfDeterminacy3 <http://dewey.info/class/784.2092/>;
+  gndo:variantNameEntityForTheSubjectHeading _:node1k904sdp7x15911465 .
+
+_:node1k904sdp7x15911465 dcterms:description "(Quasisynonym)";
+  rdfs:label "Orchesterleiter" .
+
+<https://d-nb.info/gnd/4012434-4> gndo:variantNameForTheSubjectHeading "Orchesterleiter";
+  gndo:preferredNameForTheSubjectHeading "Dirigent";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85030810>, ram:cb119339162,
+    <http://purl.org/bncf/tid/26953>, embne:XX527032;
+  gndo:broaderTermGeneral <https://d-nb.info/gnd/4040841-3>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4443068-1>, <https://d-nb.info/gnd/4648823-6>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#14.1>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4012434-4/about> .
+
+<https://d-nb.info/gnd/4012434-4/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+
+# GND Explorer: Musiklehrer
+
+
+<https://d-nb.info/gnd/4140880-9> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4140880-9/about> .
+
+<https://d-nb.info/gnd/4140880-9/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2024-03-15T16:28:44.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4140880-9> gndo:gndIdentifier "4140880-9";
+  owl:sameAs <http://www.wikidata.org/entity/Q2675537>;
+  gndo:oldAuthorityNumber "(DE-588c)4140880-9";
+  gndo:relatedDdcWithDegreeOfDeterminacy2 <http://dewey.info/class/780.71/>, <http://dewey.info/class/372.87044/>;
+  gndo:variantNameEntityForTheSubjectHeading _:node1k904jurjx15829102 .
+
+_:node1k904jurjx15829102 dcterms:description "(Quasisynonym)";
+  rdfs:label "Konservatoriumslehrer" .
+
+<https://d-nb.info/gnd/4140880-9> gndo:variantNameForTheSubjectHeading "Konservatoriumslehrer",
+    "Musikerzieher", "Musikpädagoge", "Musikerziehung / Lehrer";
+  gndo:preferredNameForTheSubjectHeading "Musiklehrer";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85088941>, ram:cb11978061f,
+    <http://purl.org/bncf/tid/2079>;
+  gndo:broaderTermGeneral <https://d-nb.info/gnd/4035088-5>, <https://d-nb.info/gnd/4040841-3>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4395042-5>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#14.1>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#6.3a>,
+    <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4140880-9/about> .
+
+<https://d-nb.info/gnd/4140880-9/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+
+# GND Explorer: Künstler
+
+
+<https://d-nb.info/gnd/4033423-5> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4033423-5/about> .
+
+<https://d-nb.info/gnd/4033423-5/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2026-11-30T08:50:00.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4033423-5> skos:exactMatch <http://zbw.eu/stw/descriptor/13355-5>;
+  gndo:gndIdentifier "4033423-5";
+  owl:sameAs <http://www.wikidata.org/entity/Q483501>;
+  gndo:oldAuthorityNumber "(DE-588c)4033423-5";
+  gndo:relatedDdcWithDegreeOfDeterminacy2 <http://dewey.info/class/709.2/>, <http://dewey.info/class/700.92/>,
+    <http://dewey.info/class/702.3/>;
+  gndo:variantNameForTheSubjectHeading "Bildender Künstler", "Künstlertum", "Kunstschaffender";
+  gndo:preferredNameForTheSubjectHeading "Künstler";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85008276>, ram:cb13318455m,
+    <http://purl.org/bncf/tid/69>, embne:XX525385;
+  skos:exactMatch <http://zbw.eu/stw/descriptor/13355-5>, <https://data.gesis.org/thesoz/concept_10039305>,
+    <http://uri.gbv.de/terminology/etiras/800252602>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4033430-2>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#13.1a>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#6.1a>,
+    <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4033423-5/about> .
+
+<https://d-nb.info/gnd/4033423-5/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+
+# GND Explorer: Schriftsteller
+
+
+<https://d-nb.info/gnd/4053309-8> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4053309-8/about> .
+
+<https://d-nb.info/gnd/4053309-8/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2026-11-26T18:13:04.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4053309-8> skos:broadMatch <http://zbw.eu/stw/descriptor/14004-1>;
+  gndo:gndIdentifier "4053309-8";
+  owl:sameAs <http://www.wikidata.org/entity/Q36180>;
+  gndo:oldAuthorityNumber "(DE-588)7791307-3";
+  owl:sameAs <https://d-nb.info/gnd/7791307-3>;
+  dnbt:deprecatedUri "https://d-nb.info/gnd/7791307-3";
+  gndo:oldAuthorityNumber "(DE-588c)7791307-3", "(DE-588c)4053309-8";
+  gndo:relatedDdcWithDegreeOfDeterminacy1 <http://dewey.info/class/809/>;
+  gndo:variantNameForTheSubjectHeading "Dichter", "Literaturproduzent", "Literat", "Homme de lettres";
+  gndo:preferredNameForTheSubjectHeading "Schriftsteller";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85009793>, ram:cb11936327s,
+    <http://purl.org/bncf/tid/3533>, embne:XX526944;
+  skos:exactMatch <https://data.gesis.org/thesoz/concept_10041010>;
+  gndo:broaderTermGeneric <https://d-nb.info/gnd/4003982-1>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4035964-5>, <https://d-nb.info/gnd/4053311-6>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#12.1b>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4053309-8/about> .
+
+<https://d-nb.info/gnd/4053309-8/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+<https://d-nb.info/gnd/4053309-8> gndo:usingInstructions "Verwenden nur wo nicht vermeidbar; sonst s. Literatur; in der Regel wird mit dem Geographikum, nicht mit der Sprachbezeichnung verknüpft; mit einzelnen literarischen Gattungen wird in der Regel kein Kompositum gebildet, sondern mit der Gattungsbezeichnung verknüpft. Ggf. werden die vorhandenen Unterbegriffe sowie die entsprechenden weiblichen Bezeichnungen verwendet."@de .
+
+
+# GND Explorer: Übersetzer
+
+
+<https://d-nb.info/gnd/4061414-1> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4061414-1/about> .
+
+<https://d-nb.info/gnd/4061414-1/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2026-11-30T08:49:17.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4061414-1> skos:relatedMatch <http://zbw.eu/stw/descriptor/14003-3>;
+  gndo:gndIdentifier "4061414-1";
+  owl:sameAs <http://www.wikidata.org/entity/Q333634>;
+  gndo:oldAuthorityNumber "(DE-588c)4061414-1";
+  gndo:relatedDdcWithDegreeOfDeterminacy3 <http://dewey.info/class/418.02092/>;
+  gndo:relatedDdcWithDegreeOfDeterminacy2 <http://dewey.info/class/4--802092/>;
+  gndo:variantNameForTheSubjectHeading "Sprachmittler <Übersetzer>";
+  gndo:preferredNameForTheSubjectHeading "Übersetzer";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85136974>, ram:cb12650046t,
+    <http://purl.org/bncf/tid/21257>, embne:XX527104;
+  skos:exactMatch <https://data.gesis.org/thesoz/concept_10060498>;
+  skos:closeMatch <http://uri.gbv.de/terminology/etiras/800067757>;
+  gndo:broaderTermGeneric <https://d-nb.info/gnd/4518976-6>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4012679-1>, <https://d-nb.info/gnd/4372438-3>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#11.1a>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4061414-1/about> .
+
+<https://d-nb.info/gnd/4061414-1/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+
+GND Explorer: Abgeordneter
+
+
+<https://d-nb.info/gnd/4000135-0> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4000135-0/about> .
+
+<https://d-nb.info/gnd/4000135-0/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2025-11-10T09:36:04.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4000135-0> skos:exactMatch <http://zbw.eu/stw/descriptor/13984-2>;
+  gndo:gndIdentifier "4000135-0";
+  owl:sameAs <http://www.wikidata.org/entity/Q486839>;
+  gndo:oldAuthorityNumber "(DE-588)7770896-9";
+  owl:sameAs <https://d-nb.info/gnd/7770896-9>;
+  dnbt:deprecatedUri "https://d-nb.info/gnd/7770896-9";
+  gndo:oldAuthorityNumber "(DE-588c)7770896-9", "(DE-588c)4000135-0";
+  gndo:relatedDdcWithDegreeOfDeterminacy3 <http://dewey.info/class/328.33/>, <http://dewey.info/class/342.055/>;
+  gndo:variantNameForTheSubjectHeading "Deputierter", "Parlamentarier", "Parlamentsmitglied",
+    "Volksdeputierter";
+  gndo:preferredNameForTheSubjectHeading "Abgeordneter";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85075847>, ram:cb11933028k,
+    <http://purl.org/bncf/tid/1181>, embne:XX526101;
+  skos:exactMatch <http://zbw.eu/stw/descriptor/13984-2>, <https://data.gesis.org/thesoz/concept_10034349>,
+    <http://uri.gbv.de/terminology/etiras/800423789>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4132700-7>, <https://d-nb.info/gnd/4494335-0>;
+  gndo:broaderTermGeneric <https://d-nb.info/gnd/4046517-2>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#8.2a>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4000135-0/about> .
+
+<https://d-nb.info/gnd/4000135-0/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+<https://d-nb.info/gnd/4000135-0> gndo:usingInstructions "Verknüpfe mit der jeweiligen Körperschaft, z.B. Deutschland / Bundestag; Abgeordneter ; Bayern / Landtag ; Abgeordneter bzw. bei übergreifenden Darstellungen g Deutschland ; Landtag + Abgeordneter."@de .
+
+
+# GND Explorer: Redakteur
+
+
+<https://d-nb.info/gnd/4177294-5> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4177294-5/about> .
+
+<https://d-nb.info/gnd/4177294-5/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2024-10-07T12:54:56.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4177294-5> skos:broadMatch <http://zbw.eu/stw/descriptor/14004-1>;
+  gndo:gndIdentifier "4177294-5";
+  owl:sameAs <http://www.wikidata.org/entity/Q876864>;
+  gndo:oldAuthorityNumber "(DE-588c)4177294-5";
+  gndo:relatedDdcWithDegreeOfDeterminacy2 <http://dewey.info/class/070.41092/>, <http://dewey.info/class/070.51092/>;
+  gndo:variantNameForTheSubjectHeading "Redaktor", "Redakteure", "Schriftleiter";
+  gndo:preferredNameForTheSubjectHeading "Redakteur";
+  skos:exactMatch <https://data.gesis.org/thesoz/concept_10056232>;
+  gndo:broaderTermGeneral <https://d-nb.info/gnd/4028781-6>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4352068-6>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#2.3>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#15.4>,
+    <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4177294-5/about> .
+
+<https://d-nb.info/gnd/4177294-5/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+
+# GND Explorer: Linguist
+
+
+<https://d-nb.info/gnd/4224183-2> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4224183-2/about> .
+
+<https://d-nb.info/gnd/4224183-2/about> dcterms:created "1989-12-13"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2024-07-18T13:51:59.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4224183-2> gndo:gndIdentifier "4224183-2";
+  owl:sameAs <http://www.wikidata.org/entity/Q14467526>;
+  gndo:oldAuthorityNumber "(DE-588c)4224183-2";
+  gndo:relatedDdcWithDegreeOfDeterminacy3 <http://dewey.info/class/409.2/>, <http://dewey.info/class/410.92/>;
+  gndo:relatedDdcWithDegreeOfDeterminacy2 <http://dewey.info/class/4--092/>;
+  gndo:variantNameForTheSubjectHeading "Sprachwissenschaftler", "Sprachforscher";
+  gndo:preferredNameForTheSubjectHeading "Linguist";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85077231>, ram:cb119339340,
+    <http://purl.org/bncf/tid/38524>, embne:XX527503;
+  gndo:broaderTermGeneric <https://d-nb.info/gnd/4199236-2>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4362368-2>, <https://d-nb.info/gnd/4074250-7>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#11.1a>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4224183-2/about> .
+
+<https://d-nb.info/gnd/4224183-2/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-384>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-384> .
+
+
+# GND Explorer: Notar
+
+
+<https://d-nb.info/gnd/4042660-9> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4042660-9/about> .
+
+<https://d-nb.info/gnd/4042660-9/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2024-03-15T16:34:56.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4042660-9> skos:broadMatch <http://zbw.eu/stw/descriptor/13995-4>;
+  gndo:gndIdentifier "4042660-9";
+  owl:sameAs <http://www.wikidata.org/entity/Q189010>;
+  gndo:oldAuthorityNumber "(DE-588c)4042660-9";
+  gndo:relatedDdcWithDegreeOfDeterminacy2 <http://dewey.info/class/347.016/>, <http://dewey.info/class/346.0023/>;
+  gndo:preferredNameForTheSubjectHeading "Notar";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85092781>, ram:cb11951013g,
+    <http://purl.org/bncf/tid/7194>, embne:XX530380;
+  skos:exactMatch <https://data.gesis.org/thesoz/concept_10053381>;
+  gndo:broaderTermGeneral <https://d-nb.info/gnd/4029050-5>;
+  gndo:relatedTerm <https://d-nb.info/gnd/7634430-7>, <https://d-nb.info/gnd/4127540-8>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#7.8a>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4042660-9/about> .
+
+<https://d-nb.info/gnd/4042660-9/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+
+# GND Explorer: Organist
+
+
+<https://d-nb.info/gnd/4172793-9> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4172793-9/about> .
+
+<https://d-nb.info/gnd/4172793-9/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2026-07-29T18:01:00.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4172793-9> gndo:gndIdentifier "4172793-9";
+  owl:sameAs <http://www.wikidata.org/entity/Q765778>;
+  gndo:oldAuthorityNumber "(DE-588c)4172793-9";
+  gndo:relatedDdcWithDegreeOfDeterminacy3 <http://dewey.info/class/786.5092/>;
+  gndo:preferredNameForTheSubjectHeading "Organist";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85095520>, ram:cb11937195z,
+    <http://purl.org/bncf/tid/27844>, embne:XX530732;
+  gndo:relatedTerm <https://d-nb.info/gnd/7553351-0>, <https://d-nb.info/gnd/7590418-4>,
+    <https://d-nb.info/gnd/4163221-7>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#14.1>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4172793-9/about> .
+
+<https://d-nb.info/gnd/4172793-9/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+
+# GND Explorer: Kantor
+
+
+<https://d-nb.info/gnd/4163221-7> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4163221-7/about> .
+
+<https://d-nb.info/gnd/4163221-7/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2025-07-22T11:38:35.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4163221-7> gndo:gndIdentifier "4163221-7";
+  owl:sameAs <http://www.wikidata.org/entity/Q330679>;
+  gndo:oldAuthorityNumber "(DE-588c)4163221-7";
+  gndo:relatedDdcWithDegreeOfDeterminacy3 <http://dewey.info/class/782.532092/>;
+  gndo:preferredNameForTheSubjectHeading "Kantor";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh95000914>, ram:cb11940680t,
+    <http://purl.org/bncf/tid/62168>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4163926-1>, <https://d-nb.info/gnd/4172793-9>,
+    <https://d-nb.info/gnd/7590418-4>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#14.1>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4163221-7/about> .
+
+<https://d-nb.info/gnd/4163221-7/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+
+# GND Explorer: Herausgeber
+
+
+<https://d-nb.info/gnd/4159575-0> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4159575-0/about> .
+
+<https://d-nb.info/gnd/4159575-0/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2022-11-23T17:16:27.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4159575-0> gndo:gndIdentifier "4159575-0";
+  owl:sameAs <http://www.wikidata.org/entity/Q1607826>;
+  gndo:oldAuthorityNumber "(DE-588c)4159575-0";
+  gndo:variantNameForTheSubjectHeading "Herausgebertätigkeit", "Herausgeberschaft";
+  gndo:preferredNameForTheSubjectHeading "Herausgeber";
+  skos:exactMatch <https://data.gesis.org/thesoz/concept_10046540>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4132033-5>, <https://d-nb.info/gnd/4120981-3>,
+    <https://d-nb.info/gnd/4430555-2>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#2.2>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4159575-0/about> .
+
+<https://d-nb.info/gnd/4159575-0/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+
+# GND Explorer: Pianist 
+
+
+<https://d-nb.info/gnd/4131406-2> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4131406-2/about> .
+
+<https://d-nb.info/gnd/4131406-2/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2024-03-15T16:37:50.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4131406-2> gndo:gndIdentifier "4131406-2";
+  owl:sameAs <http://www.wikidata.org/entity/Q486748>;
+  gndo:oldAuthorityNumber "(DE-588c)4131406-2";
+  gndo:relatedDdcWithDegreeOfDeterminacy3 <http://dewey.info/class/786.2092/>;
+  gndo:variantNameForTheSubjectHeading "Klavierspieler", "Konzertpianist", "Klavier / Instrumentalmusiker";
+  gndo:preferredNameForTheSubjectHeading "Pianist";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85101720>, ram:cb11960489s,
+    <http://purl.org/bncf/tid/27814>, embne:XX531610;
+  gndo:broaderTermGeneral <https://d-nb.info/gnd/4192865-9>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4426550-5>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#14.1>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4131406-2/about> .
+
+<https://d-nb.info/gnd/4131406-2/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
+
+
+# GND Explorer: Musiker
+
+
+<https://d-nb.info/gnd/4040841-3> a gndo:SubjectHeadingSensoStricto;
+  wdrs:describedby <https://d-nb.info/gnd/4040841-3/about> .
+
+<https://d-nb.info/gnd/4040841-3/about> dcterms:created "1988-07-01"^^xsd:date;
+  dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/>;
+  dcterms:modified "2026-11-30T08:49:47.000"^^xsd:dateTime;
+  gndo:descriptionLevel <https://d-nb.info/standards/vocab/gnd/description-level#1> .
+
+<https://d-nb.info/gnd/4040841-3> skos:broadMatch <http://zbw.eu/stw/descriptor/13355-5>;
+  gndo:gndIdentifier "4040841-3";
+  owl:sameAs <http://www.wikidata.org/entity/Q639669>;
+  gndo:oldAuthorityNumber "(DE-588c)4040841-3";
+  gndo:relatedDdcWithDegreeOfDeterminacy3 <http://dewey.info/class/780.92/>;
+  gndo:variantNameEntityForTheSubjectHeading _:node1k904jurjx16295981 .
+
+_:node1k904jurjx16295981 dcterms:description "(Quasisynonym)";
+  rdfs:label "Musikschaffender" .
+
+<https://d-nb.info/gnd/4040841-3> gndo:variantNameForTheSubjectHeading "Musikschaffender";
+  gndo:preferredNameForTheSubjectHeading "Musiker";
+  skos:closeMatch <http://id.loc.gov/authorities/subjects/sh85089027>, ram:cb13318521k,
+    <http://purl.org/bncf/tid/68>, embne:XX525651;
+  skos:exactMatch <https://data.gesis.org/thesoz/concept_10050160>;
+  gndo:relatedTerm <https://d-nb.info/gnd/4136771-6>, <https://d-nb.info/gnd/4170818-0>;
+  gndo:gndSubjectCategory <https://d-nb.info/standards/vocab/gnd/gnd-sc#14.1>, <https://d-nb.info/standards/vocab/gnd/gnd-sc#9.4ab>;
+  wdrs:describedby <https://d-nb.info/gnd/4040841-3/about> .
+
+<https://d-nb.info/gnd/4040841-3/about> dcterms:creator <https://ld.zdb-services.de/resource/organisations/DE-101>;
+  dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .

@@ -42,7 +42,8 @@ Both indexes use port 7019, so only one of them can run at a time.
 | `input_data/export_data/` | Exported relations (generated, not in git) |
 | `input_data/ontology.ttl` | SoNAR ontology, loaded into the full index |
 | `sparql_queries/` | Insert and export queries and the scripts running them |
-| `tests/` | pytest tests for the insert queries (rdflib) |
+| `tests/unit_tests/` | pytest tests for the insert queries (rdflib, no QLever needed) |
+| `tests/integration_tests/` | pytest tests for the whole workflow on a small test QLever instance |
 
 ## Prerequisites
 
@@ -52,6 +53,13 @@ Both indexes use port 7019, so only one of them can run at a time.
   export QLEVER_ACCESS_TOKEN='<TOKEN>'
   ```
 - For the tests: Python with `pytest` and `rdflib`
+- Behind an HTTP proxy: add the own hostname to `no_proxy`, e.g. in `~/.bashrc`:
+  ```bash
+  export no_proxy="$no_proxy,$(hostname),$(hostname -f)"
+  export NO_PROXY="$no_proxy"
+  ```
+  Before starting, `qlever start` checks `http://<hostname>:<port>`. Without this, the request goes to the
+  proxy, which answers, and `qlever` wrongly reports "server already running".
 
 ## Workflow
 
@@ -132,6 +140,9 @@ then dates are added only for references that actually have a relation.
 
 Which predicates are social relations (and which are symmetric) is defined in `input_data/ontology.ttl`.
 
+QLever is stricter than rdflib with `REGEX` filters: no lookaheads like `(?!...)` (QLever uses RE2) and no
+escapes like `\d` (use `[0-9]`). The unit tests do not catch this, the integration tests do.
+
 ### Data model
 
 Namespace: `sonar:` = `https://data.sbb.spk-berlin.de/sonar/id/` (defined in `input_data/ontology.ttl`).
@@ -186,11 +197,13 @@ that year, begin, end and simpleDate always come from the same publication.
 
 ## Export
 
-`export_statements.sh` writes two files to `input_data/export_data/`:
+`export_statements.sh` writes two files to `input_data/export_data/` (another directory can be set with
+`EXPORT_DIR`, used by the integration tests):
 
-- `relations.nq`: all relation and date quads from the named graphs (`export_relations.rq`, exported as TSV and
-  converted to N-Quads with `awk`)
-- `aggRel.ttl`: `sonar:lifeDates` and `sonar:occupationLabels` (`export_aggRelations.rq`)
+- `relations.nq`: content of the named graphs: relation, date and `sonar:RelationEvidence` type quads
+  (`export_relations.rq`, exported as TSV and converted to N-Quads with `awk`)
+- `aggRel.ttl`: derived agent data in the default graph: `sonar:Agent` type, `sonar:lifeDates` and
+  `sonar:occupationLabels` (`export_aggRelations.rq`)
 
 If QLever exports years without datatype (`... dateYear> 1930 <g> .`, invalid N-Quads), a `sed` step
 restores `"1930"^^xsd:gYear`. Already typed literals are not changed.
@@ -198,18 +211,41 @@ restores `"1930"^^xsd:gYear`. Already typed literals are not changed.
 ## Tests
 
 ```bash
-pytest
+pytest                 # unit tests only (fast, no QLever needed)
+pytest -m integration  # integration tests (builds test indexes, needs the qlever CLI)
 ```
 
-The tests run the insert queries with rdflib on small test datasets (`tests/conftest.py`), in the same
-order as `insert_statements.sh`. They do not need a running QLever. Behavior can still differ slightly
-from QLever, so check results on the export index after larger changes.
+Integration tests are marked with `integration` and skipped by default (`pytest.ini`). Run both before
+merging changes to queries or scripts.
+
+### Unit tests (`tests/unit_tests/`)
+
+The unit tests run the insert queries with rdflib on small test datasets defined in the test files, in the
+same order as `insert_statements.sh`. They do not need QLever, but rdflib accepts some things QLever does
+not (see [Insert queries](#insert-queries)).
 
 | Test file | Covers |
 |---|---|
 | `test_correspondence_construction.py` | Kalliope relations, types and dates |
 | `test_date_parsing.py` | Kalliope date formats |
 | `test_k10plus_relations.py` | Co-author/co-editor relations and K10plus date selection |
+
+### Integration tests (`tests/integration_tests/`)
+
+The fixture in `conftest.py` runs the whole workflow (steps 2–6) once per test run on the test data in
+`test_data/`:
+
+1. Build `export_index/`, start it, run `insert_statements.sh` and `export_statements.sh`
+   (export to `tests/integration_tests/export_data/`)
+2. Build `full_index/` from the test data, the export and `input_data/ontology.ttl`, start it
+3. Run the tests as SPARQL queries against the full index (`test_pipeline.py`), then stop the server
+
+The test indexes use port 7029 and the access token `test-token`, so they do not conflict with a running
+index on port 7019 and need no `QLEVER_ACCESS_TOKEN`. Generated files are not in git.
+
+The `Qleverfile`s in `export_index/` and `full_index/` are copies of the real ones. They differ only in
+input files, port, access token and memory: when changing the real `Qleverfile`s, change the copies too.
+New test files have to set `pytestmark = pytest.mark.integration`.
 
 ## Changing the data model
 
@@ -218,5 +254,5 @@ applications querying the full index. Before renaming or adding a predicate:
 
 1. Find all usages: `grep -rn "<predicate>" .`
 2. Change all of them in one commit, including `ontology.ttl` and the tests.
-3. Run `pytest`.
+3. Run `pytest` and `pytest -m integration`.
 4. Rebuild the export index (step 2), as `PERSIST_UPDATES` keeps triples with the old predicate.
