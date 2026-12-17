@@ -24,8 +24,7 @@ RELATIONS = [
 
 
 def add_work(ds, agents=((GND_A, REL.aut), (GND_B, REL.aut)), activities=()):
-    """Work with contributions (agent, role) and one instance with a
-    Publication activity (bf:date, bflc:simpleDate) per entry; None = missing."""
+    """Work with contributions (agent, role) and one instance with a Publication activity (bf:date, bflc:simpleDate) per entry; None = missing."""
     ds.add((WORK, RDF.type, BF.Work))
     for i, (agent, role) in enumerate(agents):
         c = EX[f"contribution{i}"]
@@ -93,12 +92,27 @@ def test_three_agents_all_pairs(ds, run, role, predicate):
     "other",
     [
         URIRef("http://viaf.org/viaf/2"),  # no GND
-        GND_A,  # same person twice
         Literal("https://d-nb.info/gnd/2"),  # literal instead of IRI
     ],
 )
 def test_no_relation(ds, run, role, predicate, other):
     add_work(ds, agents=((GND_A, role), (other, role)))
+    run(ds, *QUERIES)
+    assert relations(ds, predicate) == set()
+
+
+@pytest.mark.parametrize("role, predicate", RELATIONS)
+def test_self_relation(ds, run, role, predicate):
+    # same person in two different contributions with the same role
+    add_work(ds, agents=((GND_A, role), (GND_A, role)))
+    run(ds, *QUERIES)
+    assert relations(ds, predicate) == {(GND_A, GND_A)}
+
+
+@pytest.mark.parametrize("role, predicate", RELATIONS)
+def test_single_agent_no_self_relation(ds, run, role, predicate):
+    # one contribution is never paired with itself
+    add_work(ds, agents=((GND_A, role),))
     run(ds, *QUERIES)
     assert relations(ds, predicate) == set()
 

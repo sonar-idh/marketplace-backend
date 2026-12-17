@@ -21,5 +21,9 @@ for q in "${QUERIES[@]}"; do
   curl -sS --fail-with-body "$ENDPOINT" \
     --data-urlencode "update@$q" \
     --data-urlencode "timeout=3600s" \
-    --data-urlencode "access-token=$TOKEN" | python3 -c 'import sys, json; res = json.load(sys.stdin); print(res["operations"][0]["delta-triples"]["difference"])'
+    --data-urlencode "access-token=$TOKEN" | python3 -c '
+import sys, json
+res = json.load(sys.stdin)
+for op in res["operations"]:  # one entry per operation, e.g. DELETE and INSERT
+    print("  ", op["delta-triples"]["difference"])'
 done

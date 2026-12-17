@@ -1,19 +1,35 @@
+PREFIX gndo:  <https://d-nb.info/standards/elementset/gnd#>
 PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
-DELETE WHERE { ?s sonar:occupationLabels ?o } ; # GROUP_CONCAT is not idempotent; creates different aggregated strings in different runs
 
-PREFIX gnd: <https://d-nb.info/standards/elementset/gnd#>
+# Inserts sonar:occupationLabels ("label1|label2|...") for GND agents with a relation.
+# Agents are selected via sonar:Agent, so the relation queries must run before.
+
+# Remove values of earlier runs: GROUP_CONCAT has no defined order, so another run can create a differently ordered string, which would be added as a second value
+DELETE WHERE { ?agent sonar:occupationLabels ?labels } ;
+
 INSERT {
-  ?source sonar:occupationLabels ?labels .
-} WHERE {
-  {
-    SELECT ?source (GROUP_CONCAT(DISTINCT ?l; SEPARATOR="|") AS ?labels)
-    WHERE {
-      ?source ?r ?target .
-      VALUES ?r {sonar:hasCorrespondent sonar:hasCoEditor sonar:hasCoAuthor }
-      ?source gnd:professionOrOccupation ?blank . # Occupation subject headings are tied to Blank Node
-      ?blank ?p ?occ .
-      ?occ gnd:preferredNameForTheSubjectHeading ?l .
+    ?agent sonar:occupationLabels ?labels .
+}
+
+WHERE {
+    {
+        SELECT ?agent (GROUP_CONCAT(DISTINCT ?label; SEPARATOR="|") AS ?labels)
+        WHERE {
+
+            # 1. Selection of agents with a relation
+
+            ?agent a sonar:Agent .
+
+            # 2. Occupations: GND links them via an rdf:Seq blank node (rdf:_1, rdf:_2, ...).
+            #    The order is not kept. ?p also matches rdf:type rdf:Seq, which has no label and is ignored.
+
+            ?agent gndo:professionOrOccupation ?seq .
+            ?seq ?p ?occupation .
+
+            # 3. Preferred name of the occupation (from the GND subject headings)
+
+            ?occupation gndo:preferredNameForTheSubjectHeading ?label .
+        }
+        GROUP BY ?agent
     }
-    GROUP BY ?source
-  }
-} # Update successful (insert triples: 209610, delete triples: 0)
+}

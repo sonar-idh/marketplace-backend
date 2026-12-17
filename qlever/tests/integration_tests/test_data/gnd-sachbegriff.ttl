@@ -274,7 +274,7 @@ _:node1k904jurjx15829102 dcterms:description "(Quasisynonym)";
   dcatde:maintainer <https://ld.zdb-services.de/resource/organisations/DE-101> .
 
 
-GND Explorer: Abgeordneter
+# GND Explorer: Abgeordneter
 
 
 <https://d-nb.info/gnd/4000135-0> a gndo:SubjectHeadingSensoStricto;

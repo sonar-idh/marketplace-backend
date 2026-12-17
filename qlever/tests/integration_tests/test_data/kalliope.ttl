@@ -8,6 +8,9 @@
 @prefix kpe: <https://kalliope-verbund.info/> .
 @prefix iso639: <http://id.loc.gov/vocabulary/iso639-3/> .
 
+
+# Letter with Person-Person-Relationship
+
 kpe:DE-611-HS-3696127 a rico:Record ;
     rico:title "Brief von Arnold Schönberg an Alban Berg, 02.01.1934" ;
     rico:hasOrHadLanguage iso639:ger ;
@@ -15,5 +18,18 @@ kpe:DE-611-HS-3696127 a rico:Record ;
     rico:date "19340102" ;
     rico:hasAuthor gnd:118610023 ;
     rico:hasAddressee gnd:118509322 ;
+    rico:isOrWasIncludedIn kpe:DE-611-BF-5364 .
+
+
+# Letter with Person-CorporateBody-Relationship
+
+
+kpe:DE-611-HS-3802133 a rico:Record ;
+    rico:title "Brief von Arnold Schönberg an Akademie der Künste, 20.03.1933" ;
+    rico:hasOrHadLanguage iso639:ger ;
+    rico:hasDocumentaryFormType gnd:4008240-4 ;
+    rico:date "1933-03-20" ;
+    rico:hasAuthor gnd:118610023 ;
+    rico:hasAddressee gnd:2015876-2 ;
     rico:isOrWasIncludedIn kpe:DE-611-BF-5364 .
 

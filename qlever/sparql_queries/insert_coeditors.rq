@@ -43,7 +43,9 @@ WHERE {
     FILTER(STRSTARTS(STR(?source), "https://d-nb.info/gnd/"))
     FILTER(STRSTARTS(STR(?target), "https://d-nb.info/gnd/"))
 
-    # 4. Process each editor pair only once
+    # 4. Process each editor pair only once.
+    #    keeps self-relations (same agent in two different contributions);
+    #    a contribution is never paired with itself because of ?c1 != ?c2.
 
-    FILTER(STR(?source) < STR(?target))
+    FILTER(STR(?source) <= STR(?target))
 }

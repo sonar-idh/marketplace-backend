@@ -1,9 +1,17 @@
+from functools import cache
 from pathlib import Path
 
 import pytest
 from rdflib import Dataset
+from rdflib.plugins.sparql.processor import prepareUpdate
 
 QUERIES = Path(__file__).parent.parent.parent / "sparql_queries"
+
+
+@cache
+def _prepared(rq_file: str):
+    # Parse each query only once per test run
+    return prepareUpdate((QUERIES / rq_file).read_text())
 
 
 @pytest.fixture
@@ -15,6 +23,6 @@ def ds():
 def run():
     def _run(ds, *rq_files):
         for f in rq_files:
-            ds.update((QUERIES / f).read_text())
+            ds.update(_prepared(f))
 
     return _run
