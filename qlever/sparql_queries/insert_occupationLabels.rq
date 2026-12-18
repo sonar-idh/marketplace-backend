@@ -1,0 +1,18 @@
+DELETE WHERE { ?s <info:occupationLabels> ?o } ; # GROUP_CONCAT is not idempotent; creates different aggregated strings in different runs
+
+PREFIX gnd: <https://d-nb.info/standards/elementset/gnd#>
+INSERT {
+  ?source <info:occupationLabels> ?labels .
+} WHERE {
+  {
+    SELECT ?source (GROUP_CONCAT(DISTINCT ?l; SEPARATOR="|") AS ?labels)
+    WHERE {
+      ?source ?r ?target .
+      VALUES ?r {<info:hasCorrespondent> <info:hasCoEditor> <info:hasCoAuthor> }
+      ?source gnd:professionOrOccupation ?blank . # Berufs-Sachbegriffe haengen an Blank Node
+      ?blank ?p ?occ .
+      ?occ gnd:preferredNameForTheSubjectHeading ?l .
+    }
+    GROUP BY ?source
+  }
+} # Update successful (insert triples: 209610, delete triples: 0)
