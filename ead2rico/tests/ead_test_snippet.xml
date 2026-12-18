@@ -7,69 +7,16 @@
         <dsc>
             <c id="TEST-C-NOBRIEF">
                 <did>
-                    <unittitle>Keine Verzeichnungseinheit vom Typ Brief</unittitle>
+                    <unittitle>Only records of type Brief are captured</unittitle>
                 </did>
                 <controlaccess>
                     <genreform>Akte</genreform>
                 </controlaccess>
             </c>
-            <c id="TEST-C-ESCAPE">
-                <did>
-                    <unittitle>Brief mit "Anführungszeichen" und \Backslash\</unittitle>
-                </did>
-                <controlaccess>
-                    <genreform>Brief</genreform>
-                </controlaccess>
-            </c>
-            <c id="TEST-C-DATE-YEAR">
-                <did>
-                    <unittitle>Datumstest Jahrespräzision</unittitle>
-                    <unitdate label="Entstehungsdatum" normal="1934">1934</unitdate>
-                </did>
-                <controlaccess>
-                    <genreform>Brief</genreform>
-                </controlaccess>
-            </c>
-            <c id="TEST-C-DATE-RANGE">
-                <did>
-                    <unittitle>Datumstest Zeitspanne</unittitle>
-                    <unitdate label="Entstehungsdatum" normal="1930/1931">1930-1931</unitdate>
-                </did>
-                <controlaccess>
-                    <genreform>Brief</genreform>
-                </controlaccess>
-            </c>
-            <c id="TEST-C-DATE-RANGE-SWAPPED">
-                <did>
-                    <unittitle>Datumstest vertauschte Zeitspanne</unittitle>
-                    <unitdate label="Entstehungsdatum" normal="1931/1930">1931-1930</unitdate>
-                </did>
-                <controlaccess>
-                    <genreform>Brief</genreform>
-                </controlaccess>
-            </c>
-            <c id="TEST-C-DATE-INVALID-DAY">
-                <did>
-                    <unittitle>Datumstest kalendarisch ungültiger Tag</unittitle>
-                    <unitdate label="Entstehungsdatum" normal="20130231">31.02.2013</unitdate>
-                </did>
-                <controlaccess>
-                    <genreform>Brief</genreform>
-                </controlaccess>
-            </c>
             <c id="TEST-C-DATE-MISSING-NORMAL">
                 <did>
-                    <unittitle>Datumstest ohne normal-Attribut</unittitle>
-                    <unitdate label="Entstehungsdatum">ohne normal-Attribut</unitdate>
-                </did>
-                <controlaccess>
-                    <genreform>Brief</genreform>
-                </controlaccess>
-            </c>
-            <c id="TEST-C-DATE-UNPARSEABLE">
-                <did>
-                    <unittitle>Datumstest nicht erkennbares Format</unittitle>
-                    <unitdate label="Entstehungsdatum" normal="nicht-erkennbar">unbekannt</unitdate>
+                    <unittitle>Date without @normal-attribute</unittitle>
+                    <unitdate label="Entstehungsdatum">no @normal-attribute</unitdate>
                 </did>
                 <controlaccess>
                     <genreform>Brief</genreform>
@@ -77,60 +24,16 @@
             </c>
             <c id="TEST-C-CORPNAME-ADRESSEE">
                 <did>
-                    <unittitle>Körperschaft als Adressat</unittitle>
+                    <unittitle>Corporate body as addressee</unittitle>
                 </did>
                 <controlaccess>
                     <genreform>Brief</genreform>
                     <corpname role="Adressat" source="GND" authfilenumber="2007744-0">Test-Corp</corpname>
                 </controlaccess>
             </c>
-            <c id="TEST-C-NO-LANGCODE">
-                <did>
-                    <unittitle>Sprachangabe ohne @langcode-Attribut</unittitle>
-                    <langmaterial>
-                        <language>Deutsch</language>
-                    </langmaterial>
-                </did>
-                <controlaccess>
-                    <genreform>Brief</genreform>
-                </controlaccess>
-            </c>
-            <c id="TEST-C-PLACE">
-                <did>
-                    <unittitle>Angabe eines Entstehungsortes</unittitle>
-                </did>
-                <controlaccess>
-                    <head>Orte</head>
-                    <geogname role="Entstehungsort" source="GND" authfilenumber="4005728-8">Berlin</geogname>
-                </controlaccess>
-                <controlaccess>
-                    <genreform>Brief</genreform>
-                </controlaccess>
-            </c>
-            <c id="TEST-C-SUBJECT">
-                <did>
-                    <unittitle>Angabe eines Sachschlagwortes</unittitle>
-                </did>
-                <controlaccess>
-                    <head>Sachschlagwörter</head>
-                    <subject source="GND" authfilenumber="4027096-8">Innsbruck</subject>
-                </controlaccess>
-                <controlaccess>
-                    <genreform>Brief</genreform>
-                </controlaccess>
-            </c>
-            <c id="TEST-C-SINGLE-TITLE-EXTRACTED">
-                <did>
-                    <unittitle>Ausschließlich Extraktion des Haupttitels</unittitle>
-                    <unittitle>Weiterer Titel</unittitle>
-                </did>
-                <controlaccess>
-                    <genreform>Brief</genreform>
-                </controlaccess>
-            </c>
             <c id="TEST-C-MALFORMED-GND-NUMBER-REPAIRED">
                 <did>
-                    <unittitle>Rekonstruierbare GND-Nummer-Angaben werden extrahiert</unittitle>
+                    <unittitle>Reconstructable GND-Number values are extracted</unittitle>
                 </did>
                 <controlaccess>
                     <genreform>Brief</genreform>
@@ -138,15 +41,17 @@
                 <controlaccess>
                     <head>Personen</head>
                     <persname role="Verfasser" source="GND"
-                        authfilenumber="\(DE-588\)4021477-1">(DE-588)4021477-1</persname>
+                        authfilenumber="\(DE-588\)4021477-1">(DE-588)4021477-1
+                    </persname>
                     <persname role="Verfasser" source="GND"
                         authfilenumber="https:\/\/d-nb.info\/gnd\/118610023">
-                        https://d-nb.info/gnd/118610023</persname>
+                        https://d-nb.info/gnd/118610023
+                    </persname>
                 </controlaccess>
             </c>
             <c id="TEST-C-SINGLE-DATE-EXTRACTED">
                 <did>
-                    <unittitle>Ausschließlich das erste angegebene Datum wird extrahiert</unittitle>
+                    <unittitle>Only the first given normalied date value is extracted</unittitle>
                     <unitdate label="Entstehungsdatum" normal="19300809">09.08.1930</unitdate>
                     <unitdate label="Entstehungsdatum" normal="19310809">09.08.1931</unitdate>
                 </did>

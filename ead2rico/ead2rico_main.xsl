@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   ead2rico_main.xsl  —  EAD (Kalliope/EAD 2002) -> RiC-O 1.1 (Turtle)
-  XSLT 3.0 (Saxon-HE / SaxonC-HE). saxonb-xslt (Saxon-B) reicht NICHT aus,
-  da XSLT-3.0/XPath-3.1-Funktionen genutzt werden.
+  XSLT 3.0 (Saxon-HE / SaxonC-HE). saxonb-xslt (Saxon-B) does NOT support XSLT-3.0/XPath-3.1.
 
-  Aufruf (Beispiel):
+  Usage:
     java -cp /usr/share/java/Saxon-HE.jar net.sf.saxon.Transform \
       -s:ead_DE-1_5364_test.xml -xsl:ead2rico_main.xsl -o:out.ttl
 -->
@@ -17,112 +16,27 @@
   <xsl:output method="text" encoding="UTF-8" />
   <xsl:strip-space elements="*" />
 
-  <!-- ============ Funktionen aus Helper-Stylesheet einbinden ============ -->
+  <!-- ============ Integrate functions from helpers sytlesheet ============ -->
   <xsl:include
     href="ead2rico_helpers.xsl" />
 
-  <!-- ============ Einstieg ============ -->
+  <!-- ============ Prefixes ============ -->
   <xsl:template
     match="/">
-    <!-- Praefixe -->
     <xsl:text>@prefix rico: &lt;https://www.ica.org/standards/RiC/ontology#&gt; .&#10;</xsl:text>
-    <xsl:text>@prefix rdf:  &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .&#10;</xsl:text>
-    <xsl:text>@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .&#10;</xsl:text>
-    <xsl:text>@prefix xs:   &lt;http://www.w3.org/2001/XMLSchema#&gt; .&#10;</xsl:text>
-    <xsl:text>@prefix sonar: &lt;https://data.sbb.spk-berlin.de/sonar/id/&gt; .&#10;</xsl:text>
     <xsl:text>@prefix gnd: &lt;https://d-nb.info/gnd/&gt; .&#10;</xsl:text>
-    <xsl:text>@prefix isil: &lt;https://isil.staatsbibliothek-berlin.de/isil/&gt; .&#10;</xsl:text>
     <xsl:text>@prefix kpe: &lt;https://kalliope-verbund.info/&gt; .&#10;</xsl:text>
-    <xsl:text>@prefix iso639: &lt;http://id.loc.gov/vocabulary/iso639-3/&gt; .&#10;&#10;</xsl:text>
-
 
     <xsl:apply-templates
       select="//*:archdesc" />
 
   </xsl:template>
 
-  <!-- ============ Bestand (RecordSet) ============ -->
+  <!-- ============ Records (Verzeichnungseinheiten) ============ -->
 
   <xsl:template
     match="*:archdesc">
-
-    <!-- Bestands-IRI extrahieren und als Tripel schreiben -->
-    <xsl:variable name="iri" select="string(@id)" />
-    <xsl:text>&#10;# ===== Bestand =====&#10;&#10;</xsl:text>
-    <xsl:value-of
-      select="'kpe:' || $iri || ' a rico:RecordSet'" />
-
-    <!-- Bestandstitel extrahieren und als Tripel schreiben. Momentan wird nur der erste angegebene
-    Titelknoten erfasst, da dieser meist der Haupttitel ist. -->
-    <xsl:if
-      test="*:did/*:unittitle">
-      <xsl:value-of
-        select="' ;&#10;    rico:title ' ||
-        f:lit(string((*:did/*:unittitle)[1]))" />
-    </xsl:if>
-
-    <!-- falls vorhanden, Bestands-ID extrahieren und als Tripel schreiben -->
-    <xsl:if
-      test="@id">
-      <xsl:value-of
-        select="' ;&#10;    rico:identifier ' ||
-        f:lit(string(@id))" />
-    </xsl:if>
-
-    <!-- Genreformen des Bestands, falls Referenz auf GND vorhanden ist -->
-    <xsl:for-each
-      select="distinct-values(*:controlaccess/*:genreform[@source='GND']/@authfilenumber ! f:gnd-ids(.)[1])">
-      <xsl:value-of
-        select="' ;&#10;    rico:hasRecordSetType gnd:' || ." />
-    </xsl:for-each>
-
-    <!-- OPTIONAL: falls vorhanden, Bestandsumfang extrahieren und als Tripel schreiben -->
-    <!-- <xsl:if test="*:did/*:physdesc/*:extent">
-      <xsl:value-of select="' ;&#10;    rico:recordResourceExtent ' ||
-        f:lit(string(*:did/*:physdesc/*:extent[1]))"/>
-    </xsl:if> -->
-
-    <!-- OPTIONAL: falls vorhanden, Beschreibung der Bestandsinhalte extrahieren und als Tripel
-    schreiben -->
-    <!-- <xsl:if test="*:scopecontent/*:p">
-      <xsl:value-of select="' ;&#10;    rico:scopeAndContent ' ||
-        f:lit(string-join(*:scopecontent/*:p,' '))"/>
-    </xsl:if> -->
-
-    <!-- OPTIONAL: falls vorhanden, Bemerkung zum Bestand extrahieren und als Tripel schreiben -->
-    <!-- <xsl:if test="*:did/*:note/*:p">
-      <xsl:value-of select="' ;&#10;    rico:history ' ||
-        f:lit(string-join(*:did/*:note/*:p,' '))"/>
-    </xsl:if> -->
-
-    <!-- did/repository/corpname auf rico:hasOrHadHolder abbilden. Nur ISIL-referenzierte
-    Institutionen werden momentan erfasst -->
-    <xsl:for-each
-      select="distinct-values(*:did/*:repository/*:corpname[@source='ISIL' and @authfilenumber]/@authfilenumber)">
-      <xsl:value-of select="' ;&#10;    rico:hasOrHadHolder ' || 'isil:' || ." />
-    </xsl:for-each>
-
-    <!-- GND-referenzierte Bestandsbildner werden extrahiert und auf rico:hasOrganicProvenance
-    abgebildet. Hier sollte Analyse von did/origination erfolgen, um Werteverteilung der role- und
-    source-Attribute bei persname/corpname besser zu verstehen -->
-    <xsl:for-each
-      select="distinct-values(*:did/*:origination/*:persname[@role='Bestandsbildner' and @source='GND']/@authfilenumber ! f:gnd-ids(.)[1])">
-      <xsl:value-of select="' ;&#10;    rico:hasOrganicProvenance gnd:' || ." />
-    </xsl:for-each>
-
-    <!-- Verweise auf enthaltene Brief-Records hinzufügen. c-Verschachtelungsstruktur momentan
-    ausgeblendet. Soll rico:includesOrIncluded oder ricoIncludesTransitive hier verwendet werden? -->
-    <xsl:for-each
-      select="*:dsc//*:c[*:controlaccess/*:genreform = 'Brief']">
-      <xsl:value-of select="' ;&#10;    rico:includesTransitive kpe:' || @id" />
-      <!-- Hier könnte man noch komma-separierte Angabe der Verzeichnungseinheiten einfuehren -->
-    </xsl:for-each>
-    <xsl:text> .&#10;</xsl:text>
-
-
-    <!-- ============ Verzeichnungseinheit (Record) ============ -->
-
-    <xsl:text>&#10;# ===== Verzeichnungseinheiten =====&#10;&#10;</xsl:text>
+    <xsl:text>&#10;# ===== Records =====&#10;&#10;</xsl:text>
     <xsl:apply-templates
       select=".//*:c" />
   </xsl:template>
@@ -131,100 +45,41 @@
     <xsl:if
       test="*:controlaccess/*:genreform = 'Brief'">
       <xsl:variable name="iri" select="string(@id)" />
-      <!-- TODO: zeigt momentan immer auf den Bestand statt auf das naechste umschließende <c>,
-      da die c-Verschachtelungsstruktur beim Erzeugen der Records noch nicht korrekt
-      nachgebildet wird. Spaeter durch echte Verschachtelung ersetzen
-      (z. B. wieder (ancestor::*:c[1], ancestor::*:archdesc[1])[1]). -->
-      <xsl:variable name="parent"
-        select="ancestor::*:archdesc[1]" />
 
+      <!-- Create instance of rico:Record for each record -->
       <xsl:value-of
         select="'kpe:' || $iri || ' a rico:Record'" />
 
-      <!-- Record-Titel extrahieren und als Tripel schreiben. Momentan wird nur der erste angegebene
-      Titelknoten erfasst, da dieser meist der Haupttitel ist. -->
-      <xsl:value-of
-        select="' ;&#10;    rico:title ' ||
-        f:lit(string((*:did/*:unittitle)[1]))" />
-
-      <!-- ISO-639-2-Sprachcodes des Briefes extrahieren -->
-      <xsl:for-each
-        select="distinct-values(*:did/*:langmaterial/*:language[@langcode]/@langcode)">
-        <xsl:value-of
-          select="' ;&#10;    rico:hasOrHadLanguage iso639:' || string(.)" />
-      </xsl:for-each>
-
-      <!-- GND-Referenz der Entstehungsorte extrahieren  -->
-      <xsl:for-each
-        select="distinct-values(*:controlaccess/*:geogname[@role='Entstehungsort' and @source='GND']/@authfilenumber ! f:gnd-ids(.)[1])">
-        <xsl:value-of
-          select="' ;&#10;    rico:hasOrHadLocation gnd:' || ." />
-      </xsl:for-each>
-
-      <!-- GND-Referenz der Sachschlagwörter extrahieren  -->
-      <xsl:for-each
-        select="distinct-values(*:controlaccess/*:subject[@source='GND']/@authfilenumber ! f:gnd-ids(.)[1])">
-        <xsl:value-of
-          select="' ;&#10;    rico:hasOrHadSubject gnd:' || ." />
-      </xsl:for-each>
-
-      <!-- Genreformen des Records, falls Referenz auf GND vorhanden ist -->
-      <xsl:for-each
-        select="distinct-values(*:controlaccess/*:genreform[@source='GND']/@authfilenumber ! f:gnd-ids(.)[1])">
-        <xsl:value-of
-          select="' ;&#10;    rico:hasDocumentaryFormType gnd:' || ." />
-      </xsl:for-each>
-
-      <!-- Normalisiertes Entstehungsdatum wird auf rico:date abgebildet  (ead2rico_dates.xsl ist
-      obsolet). Nur das erste angegebene Entstehungsdatum wird erfasst, sollten mehrere Angaben
-      vorliegen. -->
+      <!-- Normalized creation date is captured as rico:date. Only the first given creation date is
+      extracted if multiple options are provided. -->
       <xsl:for-each
         select="*:did/*:unitdate[@label='Entstehungsdatum' and @normal][1]">
         <xsl:value-of
           select="' ;&#10;    rico:date ' || f:lit(string(@normal))" />
       </xsl:for-each>
 
-      <!-- Verfasser -> rico:hasAuthor (persname und corpname) -->
+      <!-- Free text creation date is captured as rico:expressedDate. Only the first given creation
+      date is extracted if multiple options are provided.  -->
+      <xsl:for-each
+        select="*:did/*:unitdate[@label='Entstehungsdatum'][1]">
+        <xsl:value-of
+          select="' ;&#10;    rico:expressedDate ' || f:lit(.)" />
+      </xsl:for-each>
+
+      <!-- Verfasser -> rico:hasAuthor (persname and corpname) -->
       <xsl:for-each
         select="distinct-values(*:controlaccess/(*:persname|*:corpname)[@role='Verfasser' and @source='GND']/@authfilenumber ! f:gnd-ids(.)[1])">
         <xsl:value-of
           select="' ;&#10;    rico:hasAuthor gnd:' || ." />
       </xsl:for-each>
 
-      <!-- Adressat -> rico:hasAddressee (persname und corpname, Unbekannt wird ausgelassen) -->
+      <!-- Adressat -> rico:hasAddressee (persname and corpname) -->
       <xsl:for-each
         select="distinct-values(*:controlaccess/(*:persname|*:corpname)[@role='Adressat' and @source='GND']/@authfilenumber ! f:gnd-ids(.)[1])">
         <xsl:value-of select="' ;&#10;    rico:hasAddressee gnd:' || ." />
       </xsl:for-each>
-
-
-      <!-- OPTIONAL: Inhaltsnotiz -> rico:scopeAndContent  -->
-      <!-- <xsl:if test="*:did/*:note/*:p">
-        <xsl:value-of select="' ;&#10;    rico:scopeAndContent ' ||
-          f:lit(string-join(*:did/*:note/*:p,' '),'de')"/>
-      </xsl:if> -->
-
-      <!-- Aufbewahrungsort -> rico:hasOrHadHolder -->
-      <!-- <xsl:for-each
-        select="*:did/*:repository/*:corpname[@role='Aufbewahrungsort']">
-        <xsl:value-of select="' ;&#10;    rico:hasOrHadHolder &lt;' || f:agent-iri(.) || '&gt;'" />
-      </xsl:for-each> -->
-
-      <!-- Bestandszugehörigkeit -> rico:isOrWasIncludedIn -->
-      <xsl:value-of
-        select="' ;&#10;    rico:isOrWasIncludedIn kpe:' || string($parent/@id)" />
-
-      <!-- Umfang -> rico:instantiationExtent -->
-      <!-- <xsl:if
-        test="*:did/*:physdesc/*:extent[@label='Umfang']">
-        <xsl:value-of
-          select="' ;&#10;    rico:instantiationExtent ' ||
-          f:lit(string(*:did/*:physdesc/*:extent[1]))" />
-      </xsl:if> -->
-
       <xsl:text> .&#10;&#10;</xsl:text>
     </xsl:if>
 
   </xsl:template>
-
 </xsl:stylesheet>
