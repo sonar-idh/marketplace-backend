@@ -1,20 +1,51 @@
-PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
+PREFIX bf:    <http://id.loc.gov/ontologies/bibframe/>
+PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
+
+# Inserts co-author relations between GND agents of the same bf:Work (k10plus).
+# Dates are added afterwards by insert_dates_K10plus.rq.
+
 INSERT {
-  GRAPH ?reference {
-    ?source <info:hasCoAuthor> ?target .
-    ?target <info:hasCoAuthor> ?source .
-    ?reference <info:date> ?referenceDate .
-    ?reference <info:referenceSource> "k10plus" .
-  }
-} WHERE {
-  ?reference a bf:Work ;
-    bf:contribution ?c1, ?c2 .
-    FILTER(?c1 != ?c2) .
-    FILTER(STRSTARTS(STR(?source), "https://d-nb.info/gnd/")) .
-    FILTER(STRSTARTS(STR(?target), "https://d-nb.info/gnd/")) .
+    ?source a sonar:Agent .
+    ?target a sonar:Agent .
+
+    GRAPH ?reference {
+        ?source sonar:hasCoAuthor ?target .
+        ?target sonar:hasCoAuthor ?source .
+
+        ?reference
+            a sonar:RelationEvidence ;
+            sonar:referenceSource "k10plus" .
+    }
+}
+
+WHERE {
+
+    # 1. Selection of bibliographic records
+
+    ?reference a bf:Work ;
+        bf:contribution ?c1, ?c2 .
+
+    FILTER(isIRI(?reference))
+
+    # 2. Selection of two authors of the same record
+
     ?c1 bf:agent ?source ;
-      bf:role <http://id.loc.gov/vocabulary/relators/aut> .
+        bf:role <http://id.loc.gov/vocabulary/relators/aut> .
+
     ?c2 bf:agent ?target ;
-      bf:role <http://id.loc.gov/vocabulary/relators/aut> .
-    OPTIONAL { ?reference bf:originDate ?referenceDate . }
+        bf:role <http://id.loc.gov/vocabulary/relators/aut> .
+
+    FILTER(?c1 != ?c2)
+
+    # 3. Limit to agents with GND-IRI
+
+    FILTER(isIRI(?source) && isIRI(?target))
+    FILTER(STRSTARTS(STR(?source), "https://d-nb.info/gnd/"))
+    FILTER(STRSTARTS(STR(?target), "https://d-nb.info/gnd/"))
+
+    # 4. Process each author pair only once.
+    #    <= instead of < keeps self-relations (same agent in two different contributions);
+    #    a contribution is never paired with itself because of ?c1 != ?c2.
+
+    FILTER(STR(?source) <= STR(?target))
 }

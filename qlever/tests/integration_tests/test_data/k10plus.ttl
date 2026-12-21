@@ -1,0 +1,313 @@
+@base <https://k10plus.de> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix exsl: <http://exslt.org/common> .
+
+# Work with Co-Author-Relationship
+
+<https://opac.k10plus.de/PPNSET/PPN/847785823#Work>
+    bf:adminMetadata [
+        bf:agent [
+            bf:code "DE-627" ;
+            a bf:Agent
+        ] ;
+        bf:date "2016-02-17T00:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        bf:status <http://id.loc.gov/vocabulary/mstatus/n> ;
+        a bf:AdminMetadata
+    ], [
+        bf:agent [
+            bf:code "DE-627" ;
+            a bf:Agent
+        ] ;
+        bf:date "2026-02-24T21:54:32"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        bf:status <http://id.loc.gov/vocabulary/mstatus/c> ;
+        a bf:AdminMetadata
+    ], [
+        bf:date "2026-11-19T11:10:07.125484215+01:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        bf:generationProcess <https://github.com/lcnetdev/marc2bibframe2/releases/tag/v3.1.0> ;
+        bf:status <http://id.loc.gov/vocabulary/mstatus/c> ;
+        a bf:AdminMetadata
+    ], [
+        bflc:encodingLevel <http://id.loc.gov/vocabulary/menclvl/f> ;
+        bf:descriptionConventions <http://id.loc.gov/vocabulary/descriptionConventions/isbd>, <http://id.loc.gov/vocabulary/descriptionConventions/rakwb> ;
+        bf:descriptionLanguage <http://id.loc.gov/vocabulary/languages/ger> ;
+        bf:descriptionLevel <http://id.loc.gov/ontologies/bibframe-3-0-1/> ;
+        bf:identifiedBy [
+            bf:assigner [
+                bf:code "DE-627" ;
+                a bf:Agent
+            ] ;
+            a bf:Local ;
+            rdf:value "847785823"
+        ] ;
+        bf:note [
+            a bf:Note, <http://id.loc.gov/vocabulary/mnotetype/internal> ;
+            rdfs:label "040  $aDE-627$bger$cDE-627$erakwb"
+        ] ;
+        a bf:AdminMetadata
+    ] ;
+    bf:content <http://id.loc.gov/vocabulary/contentTypes/txt> ;
+    bf:contribution [
+        bf:agent <https://d-nb.info/gnd/118573527> ;
+        bf:role <http://id.loc.gov/vocabulary/relators/cmp> ;
+        a bf:Contribution, bf:PrimaryContribution
+    ], [
+        bf:agent <https://d-nb.info/gnd/118805606> ;
+        bf:role <http://id.loc.gov/vocabulary/relators/aut> ;
+        a bf:Contribution
+    ], [
+        bf:agent <https://d-nb.info/gnd/119438399> ;
+        bf:role <http://id.loc.gov/vocabulary/relators/aut> ;
+        a bf:Contribution
+    ], [
+        bf:agent <https://d-nb.info/gnd/103885668> ;
+        bf:role <http://id.loc.gov/vocabulary/relators/cmp> ;
+        a bf:Contribution
+    ], [
+        bf:agent <https://d-nb.info/gnd/118530801> ;
+        bf:role <http://id.loc.gov/vocabulary/relators/cmp> ;
+        a bf:Contribution
+    ], [
+        bf:agent <https://d-nb.info/gnd/118502875> ;
+        bf:role <http://id.loc.gov/vocabulary/relators/dte> ;
+        a bf:Contribution
+    ] ;
+    bf:expressionOf <https://opac.k10plus.de/PPNSET/PPN/847785823#Hub240-14> ;
+    bf:hasInstance <https://opac.k10plus.de/PPNSET/PPN/847785823#Instance> ;
+    bf:language <http://id.loc.gov/vocabulary/languages/und> ;
+    bf:relation [
+        bf:associatedResource <https://opac.k10plus.de/PPNSET/PPN/847785823#Hub700-33> ;
+        bf:relationship <http://id.loc.gov/vocabulary/relationship/part> ;
+        a bf:Relation
+    ], [
+        bf:associatedResource <https://opac.k10plus.de/PPNSET/PPN/847785823#Work776-34> ;
+        bf:relationship <http://id.loc.gov/vocabulary/relationship/otherphysicalformat>, [
+            a bf:Relationship ;
+            rdfs:label "Elektronische Reproduktion von"
+        ] ;
+        a bf:Relation
+    ] ;
+    bf:title [
+        bf:mainTitle "Szózat und Ungarischer Hymnus. zwei vaterländische Dichtungen von Vörösmarty und Kölcsey componirt von Egressi Beni und Franz Erkel. Orchestrirt von Franz Liszt" ;
+        a bf:Title
+    ] ;
+    a bf:Monograph, bf:NotatedMusic, bf:Work .
+
+<https://opac.k10plus.de/PPNSET/PPN/847785823#Instance>
+    bf:carrier <http://id.loc.gov/vocabulary/carriers/cr> ;
+    bf:colorContent <http://id.loc.gov/vocabulary/mcolor/mul> ;
+    bf:dimensions "4°" ;
+    bf:editionStatement "Partitur" ;
+    bf:electronicLocator <http://haab-digital.klassik-stiftung.de/viewer/epnresolver?id=1602659370>, <http://nbn-resolving.de/urn:nbn:de:gbv:32-1-10004721115> ;
+    bf:extent [
+        a bf:Extent ;
+        rdfs:label "[2] Bl., 48 S."
+    ] ;
+    bf:hasItem <https://opac.k10plus.de/PPNSET/PPN/847785823#Item856-35>, <https://opac.k10plus.de/PPNSET/PPN/847785823#Item856-36> ;
+    bf:identifiedBy [
+        a bf:Urn ;
+        rdf:value "urn:nbn:de:gbv:32-1-10004721115"
+    ], [
+        bf:assigner <https://ld.zdb-services.de/resource/organisations/DE-627> ;
+        a bf:Local ;
+        rdf:value "847785823"
+    ], [
+        bf:assigner <https://ld.zdb-services.de/resource/organisations/DE-576> ;
+        a bf:Local ;
+        rdf:value "9847785821"
+    ], [
+        bf:assigner <https://ld.zdb-services.de/resource/organisations/DE-599> ;
+        a bf:Local ;
+        rdf:value "GBV847785823"
+    ] ;
+    bf:instanceOf <https://opac.k10plus.de/PPNSET/PPN/847785823#Work> ;
+    bf:issuance <http://id.loc.gov/vocabulary/issuance/mono> ;
+    bf:media <http://id.loc.gov/vocabulary/mediaTypes/c> ;
+    bf:note [
+        a bf:Note, <http://id.loc.gov/vocabulary/mnotetype/computer> ;
+        rdfs:label "Master: TIFF, 24 bit (farbig), RGB; Digitalisierungsvorlage: Original"
+    ], [
+        a bf:Note ;
+        rdfs:label "Vorlageform des Erscheinungsvermerks: Eigenthum der Verleger. Pest. Rózsavölgyi & Co. Lith. Anst. v. C. G. Röder, Leipzig."
+    ], [
+        a bf:Note, <http://id.loc.gov/vocabulary/mnotetype/repro> ;
+        rdfs:label "Online-Ausgabe Weimar Klassik Stiftung Weimar, Herzogin Anna Amalia Bibliothek 2016 1 Online-Ressource Musikalien und Musikschriften der HAAB Weimar Digitalisierung im Auftrag"
+    ], [
+        a bf:Note ;
+        rdfs:label "kostenfrei"
+    ] ;
+    bf:provisionActivity [
+        bflc:simpleAgent "Rózsavölgyi" ;
+        bflc:simpleDate "[ca. 1878]" ;
+        bflc:simplePlace "Pest" ;
+        a bf:ProvisionActivity, bf:Publication
+    ], [
+        bflc:simpleAgent "Röder" ;
+        bflc:simpleDate "[ca. 1878]" ;
+        bflc:simplePlace "Leipzig" ;
+        bf:date "1878"^^<http://id.loc.gov/datatypes/edtf> ;
+        bf:place <http://id.loc.gov/vocabulary/countries/hu> ;
+        a bf:ProvisionActivity, bf:Publication
+    ] ;
+    bf:publicationStatement "Leipzig: Röder, [ca. 1878]", "Pest: Rózsavölgyi, [ca. 1878]" ;
+    bf:soundContent <http://id.loc.gov/vocabulary/msoundcontent/silent> ;
+    bf:title [
+        bf:mainTitle "Szózat und Ungarischer Hymnus. zwei vaterländische Dichtungen von Vörösmarty und Kölcsey componirt von Egressi Beni und Franz Erkel. Orchestrirt von Franz Liszt" ;
+        a bf:Title
+    ] ;
+    bf:usageAndAccessPolicy [
+        a bf:UsePolicy ;
+        rdfs:label "DE-32 Nutzungsrecht: Herzogin Anna Amalia Bibliothek Weimar"
+    ] ;
+    a bf:Instance .
+
+
+# Work with Co-Editor-Relationship
+
+
+<https://opac.k10plus.de/PPNSET/PPN/1395013179#Work>
+    bf:adminMetadata [
+        bf:agent [
+            bf:code "DE-627" ;
+            a bf:Agent
+        ] ;
+        bf:date "2010-06-24T00:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        bf:status <http://id.loc.gov/vocabulary/mstatus/n> ;
+        a bf:AdminMetadata
+    ], [
+        bf:agent [
+            bf:code "DE-627" ;
+            a bf:Agent
+        ] ;
+        bf:date "2022-05-29T21:55:32"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        bf:status <http://id.loc.gov/vocabulary/mstatus/c> ;
+        a bf:AdminMetadata
+    ], [
+        bf:date "2026-11-19T11:10:07.125484215+01:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        bf:generationProcess <https://github.com/lcnetdev/marc2bibframe2/releases/tag/v3.1.0> ;
+        bf:status <http://id.loc.gov/vocabulary/mstatus/c> ;
+        a bf:AdminMetadata
+    ], [
+        bflc:encodingLevel <http://id.loc.gov/vocabulary/menclvl/f> ;
+        bf:descriptionConventions <http://id.loc.gov/vocabulary/descriptionConventions/isbd>, <http://id.loc.gov/vocabulary/descriptionConventions/rakwb> ;
+        bf:descriptionLanguage <http://id.loc.gov/vocabulary/languages/ger> ;
+        bf:descriptionLevel <http://id.loc.gov/ontologies/bibframe-3-0-1/> ;
+        bf:identifiedBy [
+            bf:assigner [
+                bf:code "DE-627" ;
+                a bf:Agent
+            ] ;
+            a bf:Local ;
+            rdf:value "1395013179"
+        ] ;
+        bf:note [
+            a bf:Note, <http://id.loc.gov/vocabulary/mnotetype/internal> ;
+            rdfs:label "040  $aDE-627$bger$cDE-627$erakwb"
+        ] ;
+        a bf:AdminMetadata
+    ] ;
+    bf:content <http://id.loc.gov/vocabulary/contentTypes/ntm> ;
+    bf:contribution [
+        bf:agent <https://d-nb.info/gnd/118508288> ;
+        bf:role <http://id.loc.gov/vocabulary/relators/aut> ;
+        a bf:Contribution, bf:PrimaryContribution
+    ], [
+        bf:agent <https://d-nb.info/gnd/100483542> ;
+        bf:role <http://id.loc.gov/vocabulary/relators/edt> ;
+        a bf:Contribution
+    ], [
+        bf:agent <https://d-nb.info/gnd/118573527> ;
+        bf:role <http://id.loc.gov/vocabulary/relators/edt> ;
+        a bf:Contribution
+    ] ;
+    bf:expressionOf <https://opac.k10plus.de/PPNSET/PPN/1395013179#Hub240-15> ;
+    bf:hasInstance <https://opac.k10plus.de/PPNSET/PPN/1395013179#Instance> ;
+    bf:language <http://id.loc.gov/vocabulary/languages/ger> ;
+    bf:relation [
+        bf:associatedResource [
+            bf:status <http://id.loc.gov/vocabulary/mstatus/t>, <http://id.loc.gov/vocabulary/mstatus/tr> ;
+            bf:title [
+                bf:mainTitle "1 Oratorium und 2 Messen im Clavierauszuge / von Ludwig van Beethoven. Erste Vollständige Gesammtausgabe unter Revision von C. Geissler und Franz Liszt" ;
+                a bf:Title
+            ] ;
+            a bf:Series
+        ] ;
+        bf:relationship <http://id.loc.gov/vocabulary/relationship/series> ;
+        bf:seriesEnumeration "Heft 1" ;
+        a bf:Relation
+    ], [
+        bf:associatedResource <https://opac.k10plus.de/PPNSET/PPN/1395013179#Hub800-33> ;
+        bf:relationship <http://id.loc.gov/vocabulary/relationship/series> ;
+        bf:seriesEnumeration "Heft 1" ;
+        a bf:Relation
+    ] ;
+    bf:title [
+        bf:mainTitle "Christus am Oelberge op. 85" ;
+        a bf:Title
+    ] ;
+    a bf:Monograph, bf:NotatedMusic, bf:Work .
+
+<https://opac.k10plus.de/PPNSET/PPN/1395013179#Instance>
+    bf:carrier <http://id.loc.gov/vocabulary/carriers/nc> ;
+    bf:editionStatement "[Klavierauszug]" ;
+    bf:extent [
+        a bf:Extent ;
+
+        rdfs:label "28 S."
+    ] ;
+    bf:identifiedBy [
+        a bf:PublisherNumber ;
+        rdf:value "860"
+    ], [
+        bf:assigner <https://ld.zdb-services.de/resource/organisations/DE-627> ;
+        a bf:Local ;
+        rdf:value "1395013179"
+    ], [
+        bf:assigner <https://ld.zdb-services.de/resource/organisations/DE-576> ;
+        a bf:Local ;
+        rdf:value "325013179"
+    ], [
+        bf:assigner <https://ld.zdb-services.de/resource/organisations/DE-599> ;
+        a bf:Local ;
+        rdf:value "BSZ325013179"
+    ], [
+        a bf:OclcNumber ;
+        rdf:value "55987780"
+    ] ;
+    bf:instanceOf <https://opac.k10plus.de/PPNSET/PPN/1395013179#Work> ;
+    bf:issuance <http://id.loc.gov/vocabulary/issuance/mono> ;
+    bf:media <http://id.loc.gov/vocabulary/mediaTypes/n> ;
+    bf:provisionActivity [
+        bflc:simpleAgent "Holle" ;
+        bflc:simpleDate "[1869]" ;
+        bflc:simplePlace "Wolfenbüttel" ;
+        a bf:ProvisionActivity, bf:Publication
+    ], [
+        bflc:simpleAgent "A. Bohné" ;
+        bflc:simpleDate "[1869]" ;
+        bflc:simplePlace "Paris" ;
+        a bf:ProvisionActivity, bf:Publication
+    ], [
+        bflc:simpleAgent "G. Augener" ;
+        bflc:simpleDate "[1869]" ;
+        bflc:simplePlace "London" ;
+        a bf:ProvisionActivity, bf:Publication
+    ], [
+        bflc:simpleAgent "Th. Hagen" ;
+        bflc:simpleDate "[1869]" ;
+        bflc:simplePlace "New York" ;
+        bf:date "1869"^^<http://id.loc.gov/datatypes/edtf> ;
+        bf:place <http://id.loc.gov/vocabulary/countries/xx> ;
+        a bf:ProvisionActivity, bf:Publication
+    ] ;
+    bf:publicationStatement "London: G. Augener, [1869]", "New York: Th. Hagen, [1869]", "Paris: A. Bohné, [1869]", "Wolfenbüttel: Holle, [1869]" ;
+    bf:responsibilityStatement "revidiert von C. Geissler" ;
+    bf:title [
+        bf:mainTitle "Christus am Oelberge" ;
+        bf:subtitle "op. 85" ;
+        a bf:Title
+    ] ;
+    a bf:Instance .

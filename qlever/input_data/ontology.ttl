@@ -1,10 +1,141 @@
-<info:hasCorrespondent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <info:SocialRelation> .
-<info:hasCorrespondent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#direction> <info:undirected> .
-<info:hasCoAuthor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <info:SocialRelation> .
-<info:hasCoAuthor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#direction> <info:undirected> .
-<info:hasCoEditor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <info:SocialRelation> .
-<info:hasCoEditor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#direction> <info:undirected> .
-<info:wroteLetterTo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <info:SocialRelation> .
-<info:wroteLetterTo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#direction> <info:directed> .
-<info:receivedLetterFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <info:SocialRelation> .
-<info:receivedLetterFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#direction> <info:directed> .
+@prefix sonar: <https://data.sbb.spk-berlin.de/sonar/id/> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+##################################################
+# 1. Ontologie
+##################################################
+
+<https://data.sbb.spk-berlin.de/sonar/id/>
+    a owl:Ontology ;
+    rdfs:label "SoNAR-MVP-Ontologie"@de ;
+    rdfs:label "SoNAR MVP Ontology"@en ;
+    rdfs:comment
+        "Ontologie zur Beschreibung sozialer Beziehungen zwischen Agenten, ihrer Nachweise und der biografischen Angaben zu Agenten."@de ;
+    owl:versionInfo "MVP 1.0" .
+
+
+##################################################
+# 2. Klassen
+##################################################
+
+sonar:Agent
+    a owl:Class ;
+    rdfs:label "Agent"@de ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment
+        "Agent, der Gegenstand biografischer Angaben oder sozialer Beziehungen ist."@de .
+
+
+sonar:SocialRelation
+    a owl:Class ;
+    rdfs:label "Soziale Beziehung"@de ;
+    rdfs:label "Social relation"@en ;
+    rdfs:comment
+        "Klasse zur Klassifizierung von Prädikaten, die soziale Beziehungen zwischen Agenten ausdrücken."@de .
+
+
+sonar:RelationEvidence
+    a owl:Class ;
+    rdfs:label "Beziehungsnachweis"@de ;
+    rdfs:label "Relation evidence"@en ;
+    rdfs:comment
+        "Ressource, aus der eine oder mehrere soziale Beziehungen zwischen Agenten abgeleitet werden und der gegebenenfalls Datumsangaben zur zeitlichen Einordnung dieser Nachweise zugeordnet sind."@de .
+
+
+##################################################
+# 3. Object Properties – soziale Beziehungen
+##################################################
+
+sonar:hasCorrespondent
+    a owl:ObjectProperty ,
+      owl:SymmetricProperty ,
+      sonar:SocialRelation ;
+    rdfs:domain sonar:Agent ;
+    rdfs:range sonar:Agent ;
+    rdfs:label "hat Korrespondenzpartner"@de ;
+    rdfs:label "has correspondent"@en ;
+    rdfs:comment
+        "Soziale Beziehung zwischen zwei Agenten, die durch eine Korrespondenz nachgewiesen wird."@de .
+
+
+sonar:hasCoAuthor
+    a owl:ObjectProperty ,
+      owl:SymmetricProperty ,
+      sonar:SocialRelation ;
+    rdfs:domain sonar:Agent ;
+    rdfs:range sonar:Agent ;
+    rdfs:label "hat Co-Autor"@de ;
+    rdfs:label "has co-author"@en ;
+    rdfs:comment
+        "Soziale Beziehung zwischen zwei Agenten, die als Autoren an demselben bibliographischen Werk beteiligt sind."@de .
+
+
+sonar:hasCoEditor
+    a owl:ObjectProperty ,
+      owl:SymmetricProperty ,
+      sonar:SocialRelation ;
+    rdfs:domain sonar:Agent ;
+    rdfs:range sonar:Agent ;
+    rdfs:label "hat Co-Herausgeber"@de ;
+    rdfs:label "has co-editor"@en ;
+    rdfs:comment
+        "Soziale Beziehung zwischen zwei Agenten, die als Herausgeber an demselben bibliographischen Werk beteiligt sind."@de .
+
+
+##################################################
+# 4. Datatype Properties – Beziehungsnachweise
+##################################################
+
+sonar:referenceSource
+    a owl:DatatypeProperty ;
+    rdfs:domain sonar:RelationEvidence ;
+    rdfs:range xsd:string ;
+    rdfs:label "Quelle des Nachweises"@de ;
+    rdfs:label "Reference source"@en ;
+    rdfs:comment
+        "Kennung des Datenbestands, aus dem ein Nachweis einer sozialen Beziehung stammt (\"kalliope\", \"k10plus\")."@de .
+
+
+sonar:dateYear
+    a owl:DatatypeProperty ;
+    rdfs:domain sonar:RelationEvidence ;
+    rdfs:range xsd:gYear ;
+    rdfs:label "Jahr"@de ;
+    rdfs:label "Year"@en ;
+    rdfs:comment
+        "Normalisierte Jahresangabe zur zeitlichen Einordnung eines Nachweises einer sozialen Beziehung."@de .
+
+
+sonar:dateYearBegin
+    a owl:DatatypeProperty ;
+    rdfs:domain sonar:RelationEvidence ;
+    rdfs:range xsd:gYear ;
+    rdfs:label "Anfangsjahr"@de ;
+    rdfs:label "Beginning year"@en ;
+    rdfs:comment
+        "Normalisiertes Anfangsjahr oder frühestmögliches Anfangsjahr eines Zeitraums zur zeitlichen Einordnung eines Nachweises einer sozialen Beziehung."@de .
+
+
+sonar:dateYearEnd
+    a owl:DatatypeProperty ;
+    rdfs:domain sonar:RelationEvidence ;
+    rdfs:range xsd:gYear ;
+    rdfs:label "Endjahr"@de ;
+    rdfs:label "Ending year"@en ;
+    rdfs:comment
+        "Normalisiertes Endjahr eines Zeitraums zur zeitlichen Einordnung eines Nachweises einer sozialen Beziehung."@de .
+
+
+sonar:simpleDate
+    a owl:DatatypeProperty ;
+    rdfs:domain sonar:RelationEvidence ;
+    rdfs:range xsd:string ;
+    rdfs:label "Textuelle Datumsangabe"@de ;
+    rdfs:label "Simple date"@en ;
+    rdfs:comment
+        "Aus der Quelle übernommene textuelle Datumsangabe eines Beziehungsnachweises zur Darstellung in der Nutzeroberfläche."@de .
+
+

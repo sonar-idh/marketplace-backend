@@ -8,18 +8,20 @@ TOKEN="${QLEVER_ACCESS_TOKEN:?QLEVER_ACCESS_TOKEN nicht gesetzt}"
 
 echo ">> export_relations.rq"
 
-curl -s "$ENDPOINT" -H "Accept: text/tab-separated-values" --data-urlencode "query@export_relations.rq" --data-urlencode "timeout=3600s" --data-urlencode "access-token=$TOKEN" | tail -n +2 | awk -F'\t' '{print $1" "$2" "$3" "$4" ."}' > corr.nq
+curl -s "$ENDPOINT" -H "Accept: text/tab-separated-values" --data-urlencode "query@export_relations.rq" --data-urlencode "timeout=3600s" --data-urlencode "access-token=$TOKEN" | tail -n +2 | awk -F'\t' '{print $1" "$2" "$3" "$4" ."}' > relations.nq
 
 echo ">> export_aggRelations.rq"
 
-curl -s "$ENDPOINT" -H "Accept: text/turtle" --data-urlencode "query@export_aggRelations.rq" > aggRel.ttl
+curl -s "$ENDPOINT" -H "Accept: text/turtle" --data-urlencode "query@export_aggRelations.rq" --data-urlencode "timeout=3600s" --data-urlencode "access-token=$TOKEN" > aggRel.ttl
 
-# Format exported quad-datetypes to prevent ingestion error
-sed -E 's#^(<[^>]*> <info:date> )(-?[0-9]{4}-[0-9]{2}-[0-9]{2})( <[^>]*> \.)$#\1"\2"^^<http://www.w3.org/2001/XMLSchema\#date>\3#' corr.nq > corr_fix.nq
+# Restore the xsd:gYear datatype if QLever exports the year as a bare value (e.g. ... dateYear> 1930 <g> .), which is not valid N-Quads. Already typed literals ("1930"^^<...>) are not matched and stay unchanged.
+sed -E 's#^(<[^>]*> <https://data\.sbb\.spk-berlin\.de/sonar/id/dateYear(Begin|End)?> )(-?[0-9]{4})( <[^>]*> \.)$#\1"\3"^^<http://www.w3.org/2001/XMLSchema\#gYear>\4#' relations.nq > relations_fix.nq
 
-rm corr.nq
-mv corr_fix.nq corr.nq
+rm relations.nq
+mv relations_fix.nq relations.nq
 
-mv corr.nq aggRel.ttl ../input_data/export_data/
+EXPORT_DIR="${EXPORT_DIR:-../input_data/export_data}"
+mkdir -p "$EXPORT_DIR"
+mv relations.nq aggRel.ttl "$EXPORT_DIR"/
 
-echo "Moved exported data to marketplace-backend/input data/export_data/"
+echo "Moved exported data to ${EXPORT_DIR}"

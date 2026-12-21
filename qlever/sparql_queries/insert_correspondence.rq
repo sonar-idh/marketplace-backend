@@ -1,15 +1,37 @@
-PREFIX rico: <https://www.ica.org/standards/RiC/ontology#>
+PREFIX rico:  <https://www.ica.org/standards/RiC/ontology#>
+PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
+
+# Inserts correspondence relations between GND agents of the same letter (Kalliope, rico:Record).
+# Dates are added afterwards by insert_dates_Kalliope.rq.
+
 INSERT {
-  GRAPH ?reference {
-    ?source <info:hasCorrespondent> ?target .
-    ?target <info:hasCorrespondent> ?source .
-    ?source <info:wroteLetterTo> ?target .
-    ?target <info:receivedLetterFrom> ?source .
-    ?reference <info:date> ?referenceDate .
-    ?reference <info:referenceSource> "kalliope" .
-  }
-} WHERE {
-  ?reference rico:hasAuthor ?source .
-  ?reference rico:hasAddressee ?target .
-  OPTIONAL { ?reference rico:beginningDate ?referenceDate . }
+    ?source a sonar:Agent .
+    ?target a sonar:Agent .
+
+    GRAPH ?reference {
+        ?source sonar:hasCorrespondent ?target .
+        ?target sonar:hasCorrespondent ?source .
+
+        ?reference
+            a sonar:RelationEvidence ;
+            sonar:referenceSource "kalliope" .
+    }
+}
+
+WHERE {
+
+    # 1. Selection of letters with author and addressee
+
+    ?reference
+        rico:hasAuthor ?source ;
+        rico:hasAddressee ?target .
+
+    # 2. Limit to agents with GND-IRI
+    #    (Kalliope currently only has GND agents, kept for consistency with the K10plus queries)
+    #    Self-relations (author = addressee) are allowed.
+
+    FILTER(isIRI(?source) && isIRI(?target))
+    FILTER(STRSTARTS(STR(?source), "https://d-nb.info/gnd/"))
+    FILTER(STRSTARTS(STR(?target), "https://d-nb.info/gnd/"))
+
 }

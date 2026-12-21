@@ -1,14 +1,48 @@
-PREFIX gndo: <https://d-nb.info/standards/elementset/gnd#>
+PREFIX gndo:  <https://d-nb.info/standards/elementset/gnd#>
+PREFIX sonar: <https://data.sbb.spk-berlin.de/sonar/id/>
+
+# Inserts sonar:lifeDates ("begin/end") for GND agents with a relation:
+#   persons:         gndo:dateOfBirth / gndo:dateOfDeath
+#   corporate bodies: gndo:dateOfEstablishment / gndo:dateOfTermination
+# The values are taken as they are in the GND, without normalization: persons usually have "YYYY-MM-DD",
+# corporate bodies free text like "01.10.1993" or "1696".
+# Agents are selected via sonar:Agent, so the relation queries must run before.
+
+# Remove values of earlier runs, so that a changed query does not leave old values behind
+DELETE WHERE { ?agent sonar:lifeDates ?lifeDates } ;
+
 INSERT {
-  ?source <info:lifeDates> ?lifeDates .
-} WHERE {
-  ?source ?r ?target .
-  VALUES ?r {<info:hasCorrespondent> <info:hasCoEditor> <info:hasCoAuthor> }
-  OPTIONAL { ?source gndo:dateOfBirth ?b }
-  OPTIONAL { ?source gndo:dateOfDeath ?d }
-  BIND(
-    IF(!BOUND(?b) && !BOUND(?d),
-       "unknown",
-       CONCAT(COALESCE(STR(?b), "unknown"), "/", COALESCE(STR(?d), "unknown")))
-    AS ?lifeDates)
-} # Update successful (insert triples: 476064, delete triples: 0)
+    ?agent sonar:lifeDates ?lifeDates .
+}
+
+WHERE {
+
+    # 1. Selection of agents with a relation
+
+    ?agent a sonar:Agent .
+
+    # 2. At most one begin and one end date per agent.
+    #    GND can have several values (e.g. "1874" and "1874-09-13"): MIN takes the (string) smallest one, so the result is the same in every run. Aggregated in subqueries, so that a missing date does not affect the other one.
+
+    OPTIONAL {
+        SELECT ?agent (MIN(STR(?b)) AS ?begin)
+        WHERE {
+            VALUES ?beginProperty { gndo:dateOfBirth gndo:dateOfEstablishment }
+            ?agent ?beginProperty ?b
+        }
+        GROUP BY ?agent
+    }
+    OPTIONAL {
+        SELECT ?agent (MIN(STR(?e)) AS ?end)
+        WHERE {
+            VALUES ?endProperty { gndo:dateOfDeath gndo:dateOfTermination }
+            ?agent ?endProperty ?e
+        }
+        GROUP BY ?agent
+    }
+
+    # 3. No triple for agents without any date; a missing side is written as "unknown"
+
+    FILTER(BOUND(?begin) || BOUND(?end))
+    BIND(CONCAT(COALESCE(?begin, "unknown"), "/", COALESCE(?end, "unknown")) AS ?lifeDates)
+}
