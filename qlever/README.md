@@ -40,6 +40,8 @@ Both indexes use port 7019, so only one of them can run at a time.
 | `input_data/kpe_data/` | Kalliope (RiC-O) test data |
 | `input_data/export_data/` | Exported relations (generated, not in git) |
 | `input_data/ontology.ttl` | SoNAR ontology, loaded into the full index |
+| `run_pipeline.py` | Runs the whole workflow (steps 1–6) in one go, see [Running the pipeline](#running-the-pipeline) |
+| `logs/` | Logs of pipeline runs started via SSH (not in git) |
 | `sparql_queries/` | Insert and export queries and the scripts running them |
 | `tests/unit_tests/` | pytest tests for the insert queries (rdflib, no QLever needed) |
 | `tests/integration_tests/` | pytest tests for the whole workflow on a small test QLever instance |
@@ -59,9 +61,49 @@ Both indexes use port 7019, so only one of them can run at a time.
   ```
   Before starting, `qlever start` checks `http://<hostname>:<port>`. Without this, the request goes to the proxy, which answers, and `qlever` wrongly reports "server already running".
 
+## Running the pipeline
+
+`run_pipeline.py` runs steps 2–6 of the [workflow](#workflow) in one go, step 1 only with `--download-gnd`. It needs only the system `python3` (standard library, no venv) and the [prerequisites](#prerequisites).
+
+```bash
+python3 -u run_pipeline.py                          # steps 2-6
+python3 -u run_pipeline.py --download-gnd           # steps 1-6
+python3 -u run_pipeline.py --from-step build-full   # continue after a failed run
+```
+
+Steps for `--from-step`: `build-export`, `insert`, `export`, `check`, `build-full`.
+
+What the script does in addition to the manual workflow:
+
+- checks the token, the `qlever` CLI and the GND dumps before it starts
+- stops a running full index first (same port) and leaves the new full index running at the end
+- checks the index logs for parse errors (QLever drops the rest of an input file on a syntax error and still builds the index)
+- runs the export check (step 5) and aborts if it fails: missing or empty files, `An error has occurred`, invalid lines in `relations.nq`
+- on failure or `SIGTERM`: stops the export index and restarts the previous full index, if it was not rebuilt yet
+- allows only one run at a time (lock on `.pipeline.lock`, released automatically when the process ends)
+- prints the duration of each step at the end
+
+Exit codes: `0` success, `1` a step failed, `2` precondition not met or another run in progress.
+
+### Starting a run via SSH
+
+As a run takes long, start it with `nohup`, so that it keeps running if the SSH connection drops:
+
+```bash
+ssh <server> 'cd <path>/marketplace-backend/qlever && mkdir -p logs \
+  && set -a && . ~/.config/sonar/pipeline.env && set +a \
+  && nohup python3 -u run_pipeline.py > logs/run_$(date +%F_%H%M).log 2>&1 &'
+
+ssh <server> 'tail -f $(ls -t <path>/marketplace-backend/qlever/logs/*.log | head -1)'   # follow the latest log
+```
+
+`~/.config/sonar/pipeline.env` (`chmod 600`) contains `QLEVER_ACCESS_TOKEN=...` and, behind a proxy, `no_proxy`/`NO_PROXY` (see [Prerequisites](#prerequisites)). It is needed because `ssh <server> '<command>'` starts a non-interactive shell, and most `~/.bashrc` files stop early in that case, so variables set there are missing.
+
+Check whether a run is in progress: `flock -n .pipeline.lock true && echo "no run" || echo "running"`.
+
 ## Workflow
 
-All commands start in `qlever/`.
+The manual steps, as run by `run_pipeline.py`. All commands start in `qlever/`.
 
 ### 1. Download GND data
 

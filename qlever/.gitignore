@@ -7,3 +7,5 @@ full_index/*
 .venv
 .pytest_cache
 __pycache__/
+.pipeline.lock
+logs/
