@@ -43,12 +43,13 @@ class PipelineError(Exception):
 
 
 def log(msg: str) -> None:
-    print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] {msg}", flush=True)
+    print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] {msg}\n", flush=True)
 
 
 def run(cmd: list, cwd: Path = HERE, check: bool = True) -> int:
     log(f"$ {' '.join(map(str, cmd))}  (in {cwd.relative_to(HERE.parent)})")
-    result = subprocess.run(cmd, cwd=cwd)
+    env = {**os.environ, "NO_COLOR": "1", "ANSI_COLORS_DISABLED": "1"}
+    result = subprocess.run(cmd, cwd=cwd, env=env)
     if check and result.returncode != 0:
         raise PipelineError(f"command failed with exit code {result.returncode}: {cmd}")
     return result.returncode
