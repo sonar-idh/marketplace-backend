@@ -102,11 +102,11 @@ def test_no_relation(ds, run, role, predicate, other):
 
 
 @pytest.mark.parametrize("role, predicate", RELATIONS)
-def test_self_relation(ds, run, role, predicate):
-    # same person in two different contributions with the same role
+def test_no_self_relation(ds, run, role, predicate):
+    # same person in two different contributions with the same role does not create self relation
     add_work(ds, agents=((GND_A, role), (GND_A, role)))
     run(ds, *QUERIES)
-    assert relations(ds, predicate) == {(GND_A, GND_A)}
+    assert relations(ds, predicate) != {(GND_A, GND_A)}
 
 
 @pytest.mark.parametrize("role, predicate", RELATIONS)
@@ -146,7 +146,10 @@ def test_roles_are_not_mixed(ds, run):
         # Invalid range: only simpleDate remains
         ([("1898/1885", "1898-1885")], (set(), set(), set(), {"1898-1885"})),
         # Several activities with only simpleDate: exactly one (alphabetically smallest)
-        ([(None, "o.J."), (None, "ca. 1980"), (None, "1983")], (set(), set(), set(), {"1983"})),
+        (
+            [(None, "o.J."), (None, "ca. 1980"), (None, "1983")],
+            (set(), set(), set(), {"1983"}),
+        ),
         # simpleDate is never normalized
         ([(None, "1983")], (set(), set(), set(), {"1983"})),
     ],

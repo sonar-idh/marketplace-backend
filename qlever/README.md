@@ -87,14 +87,23 @@ Exit codes: `0` success, `1` a step failed, `2` precondition not met or another 
 
 ### Starting a run via SSH
 
-As a run takes long, start it with `nohup`, so that it keeps running if the SSH connection drops:
+Use `start_remote_build.sh` on your local machine. It starts `run_pipeline.py` on the server and streams the log back over SSH:
 
 ```bash
-ssh <server> 'cd <path>/marketplace-backend/qlever && mkdir -p logs \
-  && set -a && . ~/.config/sonar/pipeline.env && set +a \
-  && nohup python3 -u run_pipeline.py > logs/run_$(date +%F_%H%M).log 2>&1 &'
+./start_remote_build.sh <server>                     
+./start_remote_build.sh <server> --download-gnd           # options are passed to run_pipeline.py
+REMOTE_DIR=<path>/marketplace-backend/qlever ./start_remote_build.sh <server>
+```
 
-ssh <server> 'tail -f $(ls -t <path>/marketplace-backend/qlever/logs/*.log | head -1)'   # follow the latest log
+- On the server, the run is started with `nohup`. Its output goes to `logs/run_<date>_<time>.log`, and that log is followed in your terminal.
+- When the run has finished, the log ends with `=== exit code: N`, and the script exits with the same code (see [exit codes](#running-the-pipeline)).
+- Ctrl+C or a dropped connection only stops following the log. The run keeps going.
+- `REMOTE_DIR` is the `qlever/` directory on the server, relative to the remote home or absolute. Default: `marketplace-backend/qlever`.
+
+To follow the latest log again, e.g. after the connection dropped (stop with Ctrl+C once `=== exit code` appears):
+
+```bash
+ssh <server> 'tail -n +1 -f $(ls -t <path>/marketplace-backend/qlever/logs/*.log | head -1)'
 ```
 
 `~/.config/sonar/pipeline.env` (`chmod 600`) contains `QLEVER_ACCESS_TOKEN=...` and, behind a proxy, `no_proxy`/`NO_PROXY` (see [Prerequisites](#prerequisites)). It is needed because `ssh <server> '<command>'` starts a non-interactive shell, and most `~/.bashrc` files stop early in that case, so variables set there are missing.
