@@ -106,7 +106,7 @@ def test_no_self_relation(ds, run, role, predicate):
     # same person in two different contributions with the same role does not create self relation
     add_work(ds, agents=((GND_A, role), (GND_A, role)))
     run(ds, *QUERIES)
-    assert relations(ds, predicate) != {(GND_A, GND_A)}
+    assert relations(ds, predicate) == set()
 
 
 @pytest.mark.parametrize("role, predicate", RELATIONS)

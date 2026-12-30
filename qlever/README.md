@@ -217,7 +217,7 @@ Both agent data queries first delete their values from earlier runs (`DELETE WHE
 
 Only agents with a GND IRI (`https://d-nb.info/gnd/...`) are integrated: persons and corporate bodies alike. Both are only typed as `sonar:Agent`; to tell them apart, use the GND types in the full index (`gndo:DifferentiatedPerson`, `gndo:CorporateBody` and its subclasses such as `gndo:Company`).
 
-Self-relations are allowed: a letter from a person to themselves, or a K10plus work listing the same person in two different contributions with the same role, gives `<gndA> sonar:hasCorrespondent <gndA>` (or `hasCoAuthor` / `hasCoEditor`). A single contribution is never paired with itself.
+Self-relations are only created for Kalliope: a letter from a person to themselves gives `<gndA> sonar:hasCorrespondent <gndA>`. For K10plus they are currently excluded: a work listing the same person in two different contributions with the same role gives no `hasCoAuthor` / `hasCoEditor` relation of that person to themselves.
 
 ### Dates
 
